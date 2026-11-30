@@ -2,6 +2,7 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.almoxarifado.Almoxarifado;
 import br.ufjf.dcc.almoxarifado.Insumo;
+import br.ufjf.dcc.estado.Estado;
 
 import java.util.Objects;
 
@@ -60,11 +61,10 @@ public abstract class Androide {
         return nivel / 10;
     }
 
-    // Deve ser sobreescrita por cada modelo de acordo com a compatibilidade individual
-    protected abstract boolean insumoCompativel(Insumo insumo);
-
     protected boolean podeSerlubrificado(Insumo insumo) {
-        if(!insumoCompativel(insumo)) return false;
+        boolean compativel = Almoxarifado.compativel(insumo, modelo);
+
+        if(!compativel) return false;
 
         if(Almoxarifado.verificaQuantidade(insumo) <= 0) return false;
 
@@ -107,7 +107,6 @@ public abstract class Androide {
         bateria += valor;
         ultimaRecarga = true;
     }
-
 
     public void informacoes() {
         System.out.printf(

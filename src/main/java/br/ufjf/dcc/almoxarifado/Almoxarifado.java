@@ -17,17 +17,13 @@ public class Almoxarifado {
 
     public static int getLubrificacaoPorInsumo(Insumo insumo){
         return switch (insumo) {
-            case OLEO_SINTETICO_LEVE -> 20;
-            case OLEO_AVIACAO -> 35;
-            case LUBRIFICANTE_GRAFITE -> 20;
-            case OLEO_SILICONE -> 35;
-            case GRAXA_LITIO -> 20;
-            case GRAXA_ALTA_PRESSAO -> 35;
-            default -> 50;
+            case OLEO_AVIACAO, OLEO_SILICONE, GRAXA_ALTA_PRESSAO -> 35;
+            case KIT_MANUTENCAO -> 50;
+            default -> 20;
         };
     }
 
-    public boolean compativel(Insumo insumo, Modelo modelo) {
+    public static boolean compativel(Insumo insumo, Modelo modelo) {
         return switch (insumo) {
             case OLEO_SINTETICO_LEVE -> modelo == Modelo.FALCAO || modelo == Modelo.SENTINELA;
 
