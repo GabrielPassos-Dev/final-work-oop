@@ -1,4 +1,4 @@
-package br.ufjf.dcc.oficina.almoxarifado;
+package br.ufjf.dcc.almoxarifado;
 
 public enum Insumo {
     OLEO_SINTETICO_LEVE,

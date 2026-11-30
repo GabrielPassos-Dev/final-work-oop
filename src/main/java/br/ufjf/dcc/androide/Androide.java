@@ -1,7 +1,7 @@
-package br.ufjf.dcc.oficina.androides;
+package br.ufjf.dcc.androide;
 
-import br.ufjf.dcc.oficina.almoxarifado.Almoxarifado;
-import br.ufjf.dcc.oficina.almoxarifado.Insumo;
+import br.ufjf.dcc.almoxarifado.Almoxarifado;
+import br.ufjf.dcc.almoxarifado.Insumo;
 
 import java.util.Objects;
 

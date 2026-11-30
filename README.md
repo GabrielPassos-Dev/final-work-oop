@@ -74,7 +74,7 @@ Todas as mensagens de commit devem estar em **inglês** e seguir o padrão [Conv
    ./mvnw clean install
    ./mvnw exec:java -Dexec.mainClass="com.seu.pacote.Main"
    ```
-   *(Ou abra o projeto diretamente no **IntelliJ IDEA**, **Eclipse** ou **VS Code** e execute a classe principal `App`).*
+   *(Ou abra o projeto diretamente no **IntelliJ IDEA**, **Eclipse** ou **VS Code** e execute a classe principal `Main`).*
 
 ---
 

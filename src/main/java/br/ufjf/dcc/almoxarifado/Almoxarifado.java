@@ -1,6 +1,6 @@
-package br.ufjf.dcc.oficina.almoxarifado;
+package br.ufjf.dcc.almoxarifado;
 
-import br.ufjf.dcc.oficina.androides.Modelo;
+import br.ufjf.dcc.androide.Modelo;
 
 import java.util.EnumMap;
 

@@ -1,4 +1,4 @@
-package br.ufjf.dcc.oficina.androides;
+package br.ufjf.dcc.androide;
 
 import oficina.androide.Modelo;
 

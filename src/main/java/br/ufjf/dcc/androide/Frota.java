@@ -1,4 +1,4 @@
-package br.ufjf.dcc.oficina.androides;
+package br.ufjf.dcc.androide;
 import java.util.*;
 public class Frota {
  private final List<Androide> lista=new ArrayList<>(); private int criados=0;
