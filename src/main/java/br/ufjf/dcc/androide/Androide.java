@@ -78,7 +78,7 @@ public abstract class Androide {
         }
 
         var valor = Almoxarifado.getLubrificacaoPorInsumo(insumo);
-        setLubrificacao(valor);
+        addLubrificacao(valor);
     }
 
     protected void recarregar(){
@@ -100,11 +100,11 @@ public abstract class Androide {
             default -> valor = 20;
         }
 
-        if(valor + bateria > 99){
+        bateria += valor;
+        if(bateria > 99){
             bateria = 99;
         }
 
-        bateria += valor;
         ultimaRecarga = true;
     }
 
@@ -136,8 +136,11 @@ public abstract class Androide {
         );
     }
 
-    private void setLubrificacao(int lubrificacao) {
-        this.lubrificacao = lubrificacao;
+    private void addLubrificacao(int lubrificacao) {
+        this.lubrificacao += lubrificacao;
+        if(this.lubrificacao > 99){
+            this.lubrificacao = 99;
+        }
     }
 
     @Override
