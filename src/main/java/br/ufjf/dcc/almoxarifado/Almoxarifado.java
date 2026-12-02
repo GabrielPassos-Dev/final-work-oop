@@ -24,6 +24,9 @@ public class Almoxarifado {
     }
 
     public static boolean compativel(Insumo insumo, Modelo modelo) {
+        if (insumo == Insumo.OLEO_SINTETICO_LEVE && modelo == Modelo.FALCAO_ORBITAL)
+            return false;
+
         return switch (insumo) {
             case OLEO_SINTETICO_LEVE -> modelo == Modelo.FALCAO || modelo == Modelo.SENTINELA;
 
