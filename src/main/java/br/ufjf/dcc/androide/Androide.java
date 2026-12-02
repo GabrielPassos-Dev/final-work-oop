@@ -60,7 +60,7 @@ public abstract class Androide {
 
 
     protected int limitar99(int valor) {
-        return Math.max(0, Math.min(99, valor));
+        return Math.clamp(valor, 0, 99);
     }
 
     private int integridade() {
@@ -200,7 +200,7 @@ public abstract class Androide {
 
     private void atualizarFirmware(){
         acaoDeFirmware();
-    };
+    }
 
     // metodos abstratos das atividades
 

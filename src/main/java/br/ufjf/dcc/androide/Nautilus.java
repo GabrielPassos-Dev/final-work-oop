@@ -8,7 +8,7 @@ public class Nautilus extends Androide {
     }
 
     @Override
-    protected void atualizarFirmware(){
+    protected void acaoDeFirmware(){
         addBateria(3);
         addEstabilidade(3);
     }
