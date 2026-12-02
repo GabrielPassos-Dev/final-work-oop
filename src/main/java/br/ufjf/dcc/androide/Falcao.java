@@ -6,6 +6,7 @@ public class Falcao extends Androide implements Voador {
 
     protected Falcao(String nome, int idade) {
         super(nome, idade);
+        super.modelo = Modelo.FALCAO;
     }
 
     @Override

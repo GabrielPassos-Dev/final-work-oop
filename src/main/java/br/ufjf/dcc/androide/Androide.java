@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Set;
 
 public abstract class Androide {
-    private Modelo modelo;
+    protected Modelo modelo;
     private final String nome;
     private final int idade;
 
@@ -30,9 +30,10 @@ public abstract class Androide {
         this.estabilidade = 80;
     }
 
-    protected Androide(Modelo modelo, String nome, int idade,
-                       int nivel, int experiencia,
-                       int bateria, int lubrificacao, int estabilidade) {
+    protected Androide(
+            Modelo modelo, String nome, int idade, int nivel, int experiencia,
+            int bateria, int lubrificacao, int estabilidade
+    ) {
         this.modelo = Objects.requireNonNull(modelo, "Modelo não pode ser nulo");
         this.nome = Objects.requireNonNull(nome, "Nome não pode ser nulo");
         this.idade = idade;
@@ -58,7 +59,6 @@ public abstract class Androide {
         };
     }
 
-
     protected int limitar99(int valor) {
         return Math.clamp(valor, 0, 99);
     }
@@ -79,7 +79,6 @@ public abstract class Androide {
     protected void subirNivel() {
         if (nivel < 99) nivel += 1;
     }
-
 
     // ========================================================
     //                      Exibição
@@ -114,13 +113,13 @@ public abstract class Androide {
         );
     }
 
-
     // ========================================================
-    //                      Atividades
+    //                  Capacitações
     // ========================================================
 
-    private void validarCondicoes(String acao, int minIntegridade, int minBateria,
-                                  int minLubrificacao) {
+    private void validarCondicoes(
+            String acao, int minIntegridade, int minBateria, int minLubrificacao
+    ) {
         if (!verificarAtividade()) {
             throw new IntegridadeBaixaException(nome + " está desativado e não pode " + acao + ".");
         }
@@ -202,7 +201,9 @@ public abstract class Androide {
         acaoDeFirmware();
     }
 
-    // metodos abstratos das atividades
+    // ========================================================
+    //         Métodos abstratos das Atividades
+    // ========================================================
 
     public abstract void treinarCircuito();
 
@@ -214,7 +215,9 @@ public abstract class Androide {
 
     protected abstract void acaoDeFirmware();
 
-    // add e rm para alterar atributos em atividades
+    // ========================================================
+    //            Adds e Rms para Atividades
+    // ========================================================
 
     protected void addLubrificacao(int add) {
         lubrificacao = limitar99(lubrificacao + add);
@@ -256,7 +259,6 @@ public abstract class Androide {
         ultimaRecarga = false;
     }
 
-
     // ========================================================
     //                      Verificações
     // ========================================================
@@ -290,11 +292,9 @@ public abstract class Androide {
         return ativo;
     }
 
-
     // ========================================================
-    //                  Getter e Setters
+    //                  Getters
     // ========================================================
-
 
     public String getNome() {
         return nome;
