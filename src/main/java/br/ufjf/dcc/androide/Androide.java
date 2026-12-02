@@ -7,7 +7,7 @@ import br.ufjf.dcc.estado.Estado;
 import java.util.Objects;
 
 public abstract class Androide {
-    protected final Modelo modelo;
+    protected Modelo modelo;
     protected final String nome;
     protected final int idade;
 
@@ -16,8 +16,7 @@ public abstract class Androide {
     protected boolean ultimaRecarga = false;
     protected boolean ativo = true;
 
-    protected Androide(Modelo modelo, String nome, int idade) {
-        this.modelo = modelo;
+    protected Androide(String nome, int idade) {
         this.nome = nome;
         this.idade = idade;
         this.nivel = 0;
@@ -25,6 +24,17 @@ public abstract class Androide {
         this.bateria = 80;
         this.lubrificacao = 80;
         this.estabilidade = 80;
+    }
+
+    public static Androide criar(Modelo modelo, String nome, int idade) {
+        return switch (modelo) {
+            case FALCAO -> new Falcao(nome, idade);
+            case FALCAO_ORBITAL -> new FalcaoOrbital(nome, idade);
+            case HOLO -> new Holo(nome, idade);
+            case SENTINELA -> new Sentinela(nome, idade);
+            case NAUTILUS -> new Nautilus(nome, idade);
+            default -> new Tita(nome, idade);
+        };
     }
 
     protected int integridade() {
@@ -36,77 +46,73 @@ public abstract class Androide {
         ativo = integridade() > 0;
     }
 
-    public boolean verificarAtividade() {
+    protected boolean verificarAtividade() {
         return ativo;
-    }
-
-    public static Androide criar(Modelo modelo, String nome, int idade) {
-        switch (modelo) {
-            case FALCAO:
-                return new Falcao(nome, idade);
-            case FALCAO_ORBITAL:
-                return new FalcaoOrbital(nome, idade);
-            case HOLO:
-                return new Holo(nome, idade);
-            case SENTINELA:
-                return new Sentinela(nome, idade);
-            case NAUTILUS:
-                return new Nautilus(nome, idade);
-            default:
-                return new Tita(nome, idade);
-        }
     }
 
     protected int modificador() {
         return nivel / 10;
     }
 
-    protected boolean podeSerlubrificado(Insumo insumo) {
-        boolean compativel = Almoxarifado.compativel(insumo, modelo);
-
-        if(!compativel) return false;
-
-        if(Almoxarifado.verificaQuantidade(insumo) <= 0) return false;
-
-        return integridade() > 0 && lubrificacao < 90;
+    private void levelUp(){
+        if(nivel < 99) nivel += 1;
     }
 
-    public void lubrificar(Insumo insumo) {
-        if(!podeSerlubrificado(insumo)){
-            System.out.println("Androide não pode ser lubrificado");
-            return;
-        }
-
-        var valor = Almoxarifado.getLubrificacaoPorInsumo(insumo);
-        addLubrificacao(valor);
-    }
-
-    protected void recarregar(){
-        if(ultimaRecarga){
-            System.out.println("Androide precisa realizar uma atividade antes de recarregar novamente");
-            return;
-        }
-
-        if(!verificarAtividade() || bateria >= 90) {
-            System.out.println("Estado atual invalido para carregamento");
-            return;
-        }
-
-        int valor;
+    private void atualizarFirmware(){
         switch (modelo){
-            case FALCAO -> valor = 30;
-            case HOLO -> valor = 40;
-            case NAUTILUS -> valor = 35;
-            default -> valor = 20;
+            case HOLO -> addEstabilidade(5);
+            case SENTINELA -> addLubrificacao(5);
+            case NAUTILUS -> { addBateria(3); addEstabilidade(3); }
+            default -> addBateria(5); // Titã
         }
-
-        bateria += valor;
-        if(bateria > 99){
-            bateria = 99;
-        }
-
-        ultimaRecarga = true;
     }
+
+    private void disputarCompeticao(){
+        if(integridade() <= 40 || bateria < 50 || lubrificacao < 50) {
+            System.out.println("Androide não pode disputar competição no momento");
+            return;
+        }
+
+        switch (modelo) {
+            case FALCAO -> {
+                addExperiencia(70);
+                rmBateria(30);
+                rmLubrificacao(20);
+                addEstabilidade(10);
+            }
+
+            case HOLO -> {
+                addExperiencia(55);
+                rmBateria(35);
+                rmLubrificacao(15);
+                addEstabilidade(15);
+            }
+
+            case SENTINELA -> {
+                addExperiencia(50);
+                rmBateria(15);
+                rmLubrificacao(15);
+                addEstabilidade(5);
+            }
+
+            case NAUTILUS -> {
+                addExperiencia(60);
+                rmBateria(20);
+                rmLubrificacao(20);
+                addEstabilidade(10);
+            }
+
+            // Titâ
+            default -> {
+                addExperiencia(65);
+                rmBateria(20);
+                rmLubrificacao(25);
+                rmEstabilidade(10);
+            }
+        };
+    }
+
+    // Comportamento
 
     public void informacoes() {
         System.out.printf(
@@ -136,12 +142,189 @@ public abstract class Androide {
         );
     }
 
+    // Atividades -> ultimaRecarga = false; exceto recarregar
+
+    public void treinarCircuito(){
+        if (integridade() <= 40 || bateria < 20 || lubrificacao < 20) {
+            System.out.println("Não pode realizar o circuito");
+        }
+
+        switch (modelo) {
+            case FALCAO -> {
+                addExperiencia(45);
+                rmBateria(35);
+                rmLubrificacao(25);
+            }
+
+            case HOLO -> {
+                addExperiencia(35);
+                rmBateria(25);
+                rmLubrificacao(10);
+            }
+
+            case SENTINELA -> {
+                addExperiencia(25);
+                rmBateria(10);
+                rmLubrificacao(10);
+            }
+
+            case NAUTILUS -> {
+                addExperiencia(35);
+                rmBateria(15);
+                rmLubrificacao(15);
+            }
+
+            // Titã
+            default -> {
+                addExperiencia(40);
+                rmBateria(15);
+                rmLubrificacao(25);
+            }
+        }
+
+        ultimaRecarga = false;
+    }
+
+    public void mapearSetor(){
+        if (integridade() <= 20 || bateria < 15 || lubrificacao < 15) {
+            System.out.println("Não pode mapear setor");
+        }
+
+        switch (modelo) {
+            case FALCAO -> {
+                addExperiencia(25);
+                rmBateria(15);
+                rmLubrificacao(10);
+                addEstabilidade(5);
+            }
+
+            case HOLO -> {
+                addExperiencia(20);
+                rmBateria(20);
+                rmLubrificacao(5);
+                addEstabilidade(10);
+            }
+
+            case SENTINELA -> {
+                addExperiencia(15);
+                rmBateria(5);
+                rmLubrificacao(5);
+                addEstabilidade(5);
+            }
+
+            case NAUTILUS -> {
+                addExperiencia(20);
+                rmBateria(10);
+                rmLubrificacao(10);
+                addEstabilidade(5);
+            }
+
+            // Titã
+            default -> {
+                addExperiencia(25);
+                rmBateria(10);
+                rmLubrificacao(15);
+                rmEstabilidade(5);
+            }
+        }
+
+        ultimaRecarga = false;
+    }
+
+    public void lubrificar(Insumo insumo) {
+        if(!podeSerlubrificado(insumo)){
+            System.out.println("Androide não pode ser lubrificado");
+            return;
+        }
+
+        var valor = Almoxarifado.getLubrificacaoPorInsumo(insumo);
+        addLubrificacao(valor);
+        ultimaRecarga = false;
+    }
+
+    public void executarDiagnostico(){
+        if (integridade() <= 20 || bateria < 50 || lubrificacao < 50) {
+            System.out.println("Não pode executar diagnóstico");
+        }
+
+        switch (modelo) {
+            case FALCAO -> {
+                addExperiencia(20);
+                rmBateria(10);
+                rmLubrificacao(5);
+            }
+
+            case HOLO -> {
+                addExperiencia(35);
+                rmBateria(10);
+                rmLubrificacao(5);
+            }
+
+            case SENTINELA -> {
+                addExperiencia(15);
+                rmBateria(5);
+                rmLubrificacao(5);
+            }
+
+            case NAUTILUS -> {
+                addExperiencia(25);
+                rmBateria(10);
+                rmLubrificacao(5);
+            }
+
+            // Titã
+            default -> {
+                addExperiencia(15);
+                rmBateria(5);
+                rmLubrificacao(10);
+            }
+        }
+
+        ultimaRecarga = false;
+    }
+
+    private boolean podeSerlubrificado(Insumo insumo) {
+        boolean compativel = Almoxarifado.compativel(insumo, modelo);
+
+        if(!compativel) return false;
+
+        if(Almoxarifado.verificaQuantidade(insumo) <= 0) return false;
+
+        return integridade() > 0 && lubrificacao < 90;
+    }
+
+    public void recarregar(){
+        if(ultimaRecarga){
+            System.out.println("Androide precisa realizar uma atividade antes de recarregar novamente");
+            return;
+        }
+
+        if(!verificarAtividade() || bateria >= 90) {
+            System.out.println("Estado atual invalido para carregamento");
+            return;
+        }
+
+        int valor;
+        switch (modelo){
+            case FALCAO -> valor = 30;
+            case HOLO -> valor = 40;
+            case NAUTILUS -> valor = 35;
+            default -> valor = 20; // Titã
+        }
+
+        bateria += valor;
+        if(bateria > 99){
+            bateria = 99;
+        }
+
+        ultimaRecarga = true;
+    }
+
     //add e rm para alterar atributos em atividades
 
     private void addLubrificacao(int add) {
         lubrificacao += add;
-        if(lubrificacao > 99)
-            lubrificacao = 99;
+        if(lubrificacao > 99) lubrificacao = 99;
     }
 
     private void rmLubrificacao(int rm){
@@ -157,21 +340,19 @@ public abstract class Androide {
         if(experiencia > 99) {
             experiencia = 0;
             levelUp();
-            //Atualizar Firmware
+            atualizarFirmware();
+            if (nivel % 15 == 0) disputarCompeticao();
         }
     }
 
     private void rmExperiencia(int rm){
         experiencia -= rm + modificador();
-        if (experiencia < 0)
-            experiencia = 0;
+        if (experiencia < 0) experiencia = 0;
     }
 
     private void addBateria(int add){
         bateria += add;
-        if(bateria > 99)
-            bateria = 99;
-
+        if(bateria > 99) bateria = 99;
     }
 
     private void rmBateria(int rm){
@@ -184,8 +365,7 @@ public abstract class Androide {
 
     private void addEstabilidade(int add){
         estabilidade += add;
-        if(estabilidade > 99)
-            estabilidade= 99;
+        if(estabilidade > 99) estabilidade= 99;
     }
 
     private void rmEstabilidade(int rm){
@@ -194,11 +374,6 @@ public abstract class Androide {
             estabilidade = 0;
             recalcularAtividade();
         }
-    }
-
-    private void levelUp(){
-        if(nivel < 99)
-            nivel += 1;
     }
 
     @Override
