@@ -63,18 +63,13 @@ public abstract class Androide {
         return Math.max(0, Math.min(99, valor));
     }
 
-    protected int integridade() {
+    private int integridade() {
         return bateria == 0 || lubrificacao == 0 || estabilidade == 0 ? 0
                 : (bateria + lubrificacao + estabilidade) / 3;
     }
 
-    protected void recalcularAtividade() {
+    private void recalcularAtividade() {
         ativo = integridade() > 0;
-    }
-
-    protected boolean verificarAtividade() {
-        recalcularAtividade();
-        return ativo;
     }
 
     protected int modificador() {
@@ -288,6 +283,11 @@ public abstract class Androide {
         }
 
         return true;
+    }
+
+    protected boolean verificarAtividade() {
+        recalcularAtividade();
+        return ativo;
     }
 
 
