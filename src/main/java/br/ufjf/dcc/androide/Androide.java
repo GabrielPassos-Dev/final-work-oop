@@ -3,6 +3,7 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.almoxarifado.Almoxarifado;
 import br.ufjf.dcc.almoxarifado.Insumo;
 import br.ufjf.dcc.estado.Estado;
+import br.ufjf.dcc.exceptions.*;
 
 import java.util.Objects;
 
@@ -15,6 +16,7 @@ public abstract class Androide {
 
     protected boolean ultimaRecarga = false;
     protected boolean ativo = true;
+    protected boolean nivelMultiploDeQuinze = false;
 
     protected Androide(String nome, int idade) {
         this.nome = nome;
@@ -54,62 +56,8 @@ public abstract class Androide {
         return nivel / 10;
     }
 
-    private void levelUp(){
+    protected void levelUp(){
         if(nivel < 99) nivel += 1;
-    }
-
-    private void atualizarFirmware(){
-        switch (modelo){
-            case HOLO -> addEstabilidade(5);
-            case SENTINELA -> addLubrificacao(5);
-            case NAUTILUS -> { addBateria(3); addEstabilidade(3); }
-            default -> addBateria(5); // Titã
-        }
-    }
-
-    private void disputarCompeticao(){
-        if(integridade() <= 40 || bateria < 50 || lubrificacao < 50) {
-            System.out.println("Androide não pode disputar competição no momento");
-            return;
-        }
-
-        switch (modelo) {
-            case FALCAO -> {
-                addExperiencia(70);
-                rmBateria(30);
-                rmLubrificacao(20);
-                addEstabilidade(10);
-            }
-
-            case HOLO -> {
-                addExperiencia(55);
-                rmBateria(35);
-                rmLubrificacao(15);
-                addEstabilidade(15);
-            }
-
-            case SENTINELA -> {
-                addExperiencia(50);
-                rmBateria(15);
-                rmLubrificacao(15);
-                addEstabilidade(5);
-            }
-
-            case NAUTILUS -> {
-                addExperiencia(60);
-                rmBateria(20);
-                rmLubrificacao(20);
-                addEstabilidade(10);
-            }
-
-            // Titâ
-            default -> {
-                addExperiencia(65);
-                rmBateria(20);
-                rmLubrificacao(25);
-                rmEstabilidade(10);
-            }
-        };
     }
 
     // Comportamento
@@ -142,148 +90,43 @@ public abstract class Androide {
         );
     }
 
-    // Atividades -> ultimaRecarga = false; exceto recarregar
-
-    public void treinarCircuito(){
-        if (integridade() <= 40 || bateria < 20 || lubrificacao < 20) {
-            System.out.println("Não pode realizar o circuito");
-        }
-
-        switch (modelo) {
-            case FALCAO -> {
-                addExperiencia(45);
-                rmBateria(35);
-                rmLubrificacao(25);
-            }
-
-            case HOLO -> {
-                addExperiencia(35);
-                rmBateria(25);
-                rmLubrificacao(10);
-            }
-
-            case SENTINELA -> {
-                addExperiencia(25);
-                rmBateria(10);
-                rmLubrificacao(10);
-            }
-
-            case NAUTILUS -> {
-                addExperiencia(35);
-                rmBateria(15);
-                rmLubrificacao(15);
-            }
-
-            // Titã
-            default -> {
-                addExperiencia(40);
-                rmBateria(15);
-                rmLubrificacao(25);
-            }
-        }
-
-        ultimaRecarga = false;
-    }
-
-    public void mapearSetor(){
-        if (integridade() <= 20 || bateria < 15 || lubrificacao < 15) {
-            System.out.println("Não pode mapear setor");
-        }
-
-        switch (modelo) {
-            case FALCAO -> {
-                addExperiencia(25);
-                rmBateria(15);
-                rmLubrificacao(10);
-                addEstabilidade(5);
-            }
-
-            case HOLO -> {
-                addExperiencia(20);
-                rmBateria(20);
-                rmLubrificacao(5);
-                addEstabilidade(10);
-            }
-
-            case SENTINELA -> {
-                addExperiencia(15);
-                rmBateria(5);
-                rmLubrificacao(5);
-                addEstabilidade(5);
-            }
-
-            case NAUTILUS -> {
-                addExperiencia(20);
-                rmBateria(10);
-                rmLubrificacao(10);
-                addEstabilidade(5);
-            }
-
-            // Titã
-            default -> {
-                addExperiencia(25);
-                rmBateria(10);
-                rmLubrificacao(15);
-                rmEstabilidade(5);
-            }
-        }
-
-        ultimaRecarga = false;
-    }
-
     public void lubrificar(Insumo insumo) {
-        if(!podeSerlubrificado(insumo)){
-            System.out.println("Androide não pode ser lubrificado");
-            return;
+        if(!podeSerLubrificado(insumo)){
+            throw new NaoPodeSerLubrificadoException(
+                    nome + " não pode ser lubrificado"
+            );
         }
 
         var valor = Almoxarifado.getLubrificacaoPorInsumo(insumo);
         addLubrificacao(valor);
+    }
+
+    public void recarregar(){
+        if (podeRecarregar()){
+            int valor;
+            switch (modelo){
+                case FALCAO -> valor = 30;
+                case HOLO -> valor = 40;
+                case NAUTILUS -> valor = 35;
+                default -> valor = 20; // Titã e Sentinela
+            }
+
+            bateria += valor;
+            if(bateria > 99) bateria = 99;
+
+            ultimaRecarga = true;
+        }
+    }
+
+    protected abstract void atualizarFirmware();
+
+    protected void realizouAtividade() {
         ultimaRecarga = false;
     }
 
-    public void executarDiagnostico(){
-        if (integridade() <= 20 || bateria < 50 || lubrificacao < 50) {
-            System.out.println("Não pode executar diagnóstico");
-        }
+    // Verificações
 
-        switch (modelo) {
-            case FALCAO -> {
-                addExperiencia(20);
-                rmBateria(10);
-                rmLubrificacao(5);
-            }
-
-            case HOLO -> {
-                addExperiencia(35);
-                rmBateria(10);
-                rmLubrificacao(5);
-            }
-
-            case SENTINELA -> {
-                addExperiencia(15);
-                rmBateria(5);
-                rmLubrificacao(5);
-            }
-
-            case NAUTILUS -> {
-                addExperiencia(25);
-                rmBateria(10);
-                rmLubrificacao(5);
-            }
-
-            // Titã
-            default -> {
-                addExperiencia(15);
-                rmBateria(5);
-                rmLubrificacao(10);
-            }
-        }
-
-        ultimaRecarga = false;
-    }
-
-    private boolean podeSerlubrificado(Insumo insumo) {
+    private boolean podeSerLubrificado(Insumo insumo) {
         boolean compativel = Almoxarifado.compativel(insumo, modelo);
 
         if(!compativel) return false;
@@ -293,41 +136,77 @@ public abstract class Androide {
         return integridade() > 0 && lubrificacao < 90;
     }
 
-    public void recarregar(){
+    private boolean podeRecarregar(){
         if(ultimaRecarga){
-            System.out.println("Androide precisa realizar uma atividade antes de recarregar novamente");
-            return;
+            throw new UltimaRecargaException(
+                    nome + " precisa realizar uma atividade antes de recarregar novamente"
+            );
         }
 
         if(!verificarAtividade() || bateria >= 90) {
-            System.out.println("Estado atual invalido para carregamento");
-            return;
+            throw new EstadoAtualInvalidoException("Estado atual inválido para carregamento");
         }
 
-        int valor;
-        switch (modelo){
-            case FALCAO -> valor = 30;
-            case HOLO -> valor = 40;
-            case NAUTILUS -> valor = 35;
-            default -> valor = 20; // Titã
-        }
-
-        bateria += valor;
-        if(bateria > 99){
-            bateria = 99;
-        }
-
-        ultimaRecarga = true;
+        return true;
     }
+
+    private void validarCondicoes(String acao, int minIntegridade, int minBateria, int minLubrificacao) {
+        if (integridade() <= minIntegridade) {
+            throw new IntegridadeBaixaException(nome + " não pode " + acao + " por integridade baixa");
+        }
+        if (bateria < minBateria) {
+            throw new BateriaBaixaException(nome + " não pode " + acao + " por bateria baixa");
+        }
+        if (lubrificacao < minLubrificacao) {
+            throw new LubrificacaoBaixaException(nome + " não pode " + acao + " por lubrificação baixa");
+        }
+    }
+
+    protected boolean aptoParaCompetir() {
+        validarCondicoes("competir", 40, 50, 50);
+
+        if (!nivelMultiploDeQuinze){
+            throw new NivelNaoMultiploDeQuinzeException(
+                    nome + " não pode competir por não possuir nível multiplo de quinze"
+            );
+        }
+
+        return true;
+    }
+
+    protected boolean aptoParaTreinarCircuito(){
+        validarCondicoes("treinar circuito", 40, 20, 20);
+        return true;
+    }
+
+    protected boolean aptoParaMapearSetor(){
+        validarCondicoes("mapear setor", 20, 15, 15);
+        return true;
+    }
+
+    protected boolean aptoParaExecutarDiagnostico(){
+        validarCondicoes("executar diagnostico", 20, 50, 50);
+        return true;
+    }
+
+    // Atividades -> realizouAtividade();
+
+    public abstract void disputarCompeticao();
+
+    public abstract void treinarCircuito();
+
+    public abstract void mapearSetor();
+
+    public abstract void executarDiagnostico();
 
     //add e rm para alterar atributos em atividades
 
-    private void addLubrificacao(int add) {
+    protected void addLubrificacao(int add) {
         lubrificacao += add;
         if(lubrificacao > 99) lubrificacao = 99;
     }
 
-    private void rmLubrificacao(int rm){
+    protected void rmLubrificacao(int rm){
         lubrificacao -= rm + modificador();
         if(lubrificacao < 0) {
             lubrificacao = 0;
@@ -335,27 +214,22 @@ public abstract class Androide {
         }
     }
 
-    private void addExperiencia(int add){
+    protected void addExperiencia(int add){
         experiencia += add - modificador();
         if(experiencia > 99) {
             experiencia = 0;
             levelUp();
             atualizarFirmware();
-            if (nivel % 15 == 0) disputarCompeticao();
+            if (nivel % 15 == 0) nivelMultiploDeQuinze = true;
         }
     }
 
-    private void rmExperiencia(int rm){
-        experiencia -= rm + modificador();
-        if (experiencia < 0) experiencia = 0;
-    }
-
-    private void addBateria(int add){
+    protected void addBateria(int add){
         bateria += add;
         if(bateria > 99) bateria = 99;
     }
 
-    private void rmBateria(int rm){
+    protected void rmBateria(int rm){
         bateria -= rm + modificador();
         if (bateria < 0){
             bateria = 0;
@@ -363,12 +237,12 @@ public abstract class Androide {
         }
     }
 
-    private void addEstabilidade(int add){
+    protected void addEstabilidade(int add){
         estabilidade += add;
         if(estabilidade > 99) estabilidade= 99;
     }
 
-    private void rmEstabilidade(int rm){
+    protected void rmEstabilidade(int rm){
         estabilidade -= rm + modificador();
         if (estabilidade < 0){
             estabilidade = 0;
@@ -378,21 +252,25 @@ public abstract class Androide {
 
     @Override
     public boolean equals(Object objeto) {
-        if (!(objeto instanceof Androide androide)) return false;
-        return modelo == androide.modelo
-                && nome.equals(androide.nome)
-                && idade == androide.idade
-                && nivel == androide.nivel
-                && experiencia == androide.experiencia
-                && bateria == androide.bateria
-                && lubrificacao == androide.lubrificacao
-                && estabilidade == androide.estabilidade;
+        if (this == objeto) return true;
+        if (!(objeto instanceof Androide outro)) return false;
+        return idade == outro.idade
+                && nivel == outro.nivel
+                && experiencia == outro.experiencia
+                && bateria == outro.bateria
+                && lubrificacao == outro.lubrificacao
+                && estabilidade == outro.estabilidade
+                && ultimaRecarga == outro.ultimaRecarga
+                && ativo == outro.ativo
+                && modelo == outro.modelo
+                && Objects.equals(nome, outro.nome);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+                modelo, nome, idade, nivel, experiencia,
+                bateria, lubrificacao, estabilidade, ultimaRecarga, ativo
         );
     }
 }

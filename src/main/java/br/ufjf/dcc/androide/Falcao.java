@@ -6,4 +6,29 @@ public class Falcao extends Androide {
         super(nome, idade);
         super.modelo = Modelo.FALCAO;
     }
+
+    @Override
+    protected void atualizarFirmware() {
+
+    }
+
+    @Override
+    public void disputarCompeticao() {
+
+    }
+
+    @Override
+    public void treinarCircuito() {
+
+    }
+
+    @Override
+    public void mapearSetor() {
+
+    }
+
+    @Override
+    public void executarDiagnostico() {
+
+    }
 }
