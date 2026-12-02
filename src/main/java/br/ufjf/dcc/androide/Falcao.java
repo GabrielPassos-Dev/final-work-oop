@@ -8,14 +8,10 @@ public class Falcao extends Androide {
     }
 
     @Override
-    protected void atualizarFirmware() {
-
+    protected void acaoDeFirmware() {
+        super.addBateria(5);
     }
 
-    @Override
-    public void disputarCompeticao() {
-
-    }
 
     @Override
     public void treinarCircuito() {
@@ -29,6 +25,11 @@ public class Falcao extends Androide {
 
     @Override
     public void executarDiagnostico() {
+
+    }
+
+    @Override
+    public void disputarCompeticao() {
 
     }
 }
