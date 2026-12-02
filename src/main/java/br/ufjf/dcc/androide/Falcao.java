@@ -6,7 +6,6 @@ public class Falcao extends Androide implements Voador {
 
     protected Falcao(String nome, int idade) {
         super(nome, idade);
-        super.modelo = Modelo.FALCAO;
     }
 
     @Override
@@ -38,7 +37,7 @@ public class Falcao extends Androide implements Voador {
     @Override
     public void voar() {
         if (!super.verificarAtividade()) {
-            System.out.println("Inpossivel de voar, androide: " + super.nome + " inativo");
+            System.out.println("Inpossivel de voar, androide: " + super.getNome() + " inativo");
             return;
         }
 

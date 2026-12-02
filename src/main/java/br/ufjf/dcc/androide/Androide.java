@@ -10,14 +10,14 @@ import java.util.Objects;
 import java.util.Set;
 
 public abstract class Androide {
-    protected Modelo modelo;
-    protected final String nome;
-    protected final int idade;
+    private Modelo modelo;
+    private final String nome;
+    private final int idade;
 
-    protected int nivel, experiencia, bateria, lubrificacao, estabilidade;
+    private int nivel, experiencia, bateria, lubrificacao, estabilidade;
 
-    protected boolean ultimaRecarga = false;
-    protected boolean ativo = true;
+    private boolean ultimaRecarga = false;
+    private boolean ativo = true;
     private Set<Integer> niveisCompetidos = new HashSet<>();
 
     protected Androide(String nome, int idade) {
@@ -285,11 +285,60 @@ public abstract class Androide {
         return true;
     }
 
-    protected boolean verificarAtividade() {
+    public boolean verificarAtividade() {
         recalcularAtividade();
         return ativo;
     }
 
+
+    // ========================================================
+    //                  Getter e Setters
+    // ========================================================
+
+
+    public String getNome() {
+        return nome;
+    }
+
+    public Modelo getModelo() {
+        return modelo;
+    }
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public int getNivel() {
+        return nivel;
+    }
+
+    public int getExperiencia() {
+        return experiencia;
+    }
+
+    public int getBateria() {
+        return bateria;
+    }
+
+    public int getLubrificacao() {
+        return lubrificacao;
+    }
+
+    public int getEstabilidade() {
+        return estabilidade;
+    }
+
+    public boolean isUltimaRecarga() {
+        return ultimaRecarga;
+    }
+
+    public Set<Integer> getNiveisCompetidos() {
+        return niveisCompetidos;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
 
     @Override
     public boolean equals(Object objeto) {
