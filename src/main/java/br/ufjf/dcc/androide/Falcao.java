@@ -1,6 +1,8 @@
 package br.ufjf.dcc.androide;
 
-public class Falcao extends Androide {
+import br.ufjf.dcc.habilidade.Voador;
+
+public class Falcao extends Androide implements Voador {
 
     protected Falcao(String nome, int idade) {
         super(nome, idade);
@@ -31,5 +33,16 @@ public class Falcao extends Androide {
     @Override
     public void disputarCompeticao() {
 
+    }
+
+    @Override
+    public void voar() {
+        if (!super.verificarAtividade()) {
+            System.out.println("Inpossivel de voar, androide: " + super.nome + " inativo");
+            return;
+        }
+
+        super.addEstabilidade(10);
+        super.realizouAtividade();
     }
 }
