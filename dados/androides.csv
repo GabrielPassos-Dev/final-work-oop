@@ -1,0 +1,15 @@
+modelo;nome;idade;nivel;experiencia;bateria;lubrificacao;estabilidade
+FALCAO;Ventania;3;14;35;80;70;65
+FALCAO;Pardal;1;3;10;90;85;70
+FALCAO_ORBITAL;Apolo;5;29;80;75;60;85
+FALCAO_ORBITAL;Gagarin;7;45;0;70;70;70
+HOLO;Lumen;2;8;50;60;75;90
+HOLO;Prisma;1;0;0;80;80;80
+HOLO;Eco;6;7;0;0;50;50
+SENTINELA;Vigia;8;30;20;65;55;50
+SENTINELA;Ronda;4;12;90;50;45;60
+NAUTILUS;Coral;3;15;60;55;50;75
+NAUTILUS;Abissal;5;5;5;30;40;35
+TITA;Bigorna;9;20;40;70;65;55
+TITA;Martelo;6;9;95;20;25;15
+TITA;Bigorna;9;20;40;70;65;55
