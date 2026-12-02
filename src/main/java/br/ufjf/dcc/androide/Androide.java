@@ -87,7 +87,7 @@ public abstract class Androide {
             return;
         }
 
-        if(!ativo || bateria >= 90) {
+        if(!verificarAtividade() || bateria >= 90) {
             System.out.println("Estado atual invalido para carregamento");
             return;
         }
@@ -136,11 +136,69 @@ public abstract class Androide {
         );
     }
 
-    private void addLubrificacao(int lubrificacao) {
-        this.lubrificacao += lubrificacao;
-        if(this.lubrificacao > 99){
-            this.lubrificacao = 99;
+    //add e rm para alterar atributos em atividades
+
+    private void addLubrificacao(int add) {
+        lubrificacao += add;
+        if(lubrificacao > 99)
+            lubrificacao = 99;
+    }
+
+    private void rmLubrificacao(int rm){
+        lubrificacao -= rm + modificador();
+        if(lubrificacao < 0) {
+            lubrificacao = 0;
+            recalcularAtividade();
         }
+    }
+
+    private void addExperiencia(int add){
+        experiencia += add - modificador();
+        if(experiencia > 99) {
+            experiencia = 0;
+            levelUp();
+            //Atualizar Firmware
+        }
+    }
+
+    private void rmExperiencia(int rm){
+        experiencia -= rm + modificador();
+        if (experiencia < 0)
+            experiencia = 0;
+    }
+
+    private void addBateria(int add){
+        bateria += add;
+        if(bateria > 99)
+            bateria = 99;
+
+    }
+
+    private void rmBateria(int rm){
+        bateria -= rm + modificador();
+        if (bateria < 0){
+            bateria = 0;
+            recalcularAtividade();
+        }
+    }
+
+    private void addEstabilidade(int add){
+        estabilidade += add;
+        if(estabilidade > 99)
+            estabilidade= 99;
+    }
+
+    private void rmEstabilidade(int rm){
+        estabilidade -= rm + modificador();
+        if (estabilidade < 0){
+            estabilidade = 0;
+            recalcularAtividade();
+        }
+    }
+
+    private void levelUp(){
+        if(nivel < 99)
+            nivel += 1;
     }
 
     @Override
