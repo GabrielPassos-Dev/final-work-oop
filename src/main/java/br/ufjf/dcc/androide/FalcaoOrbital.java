@@ -1,8 +1,9 @@
 package br.ufjf.dcc.androide;
 
-public class FalcaoOrbital extends Androide {
+public class FalcaoOrbital extends Falcao {
 
     protected FalcaoOrbital(String nome, int idade) {
-        super(Modelo.FALCAO_ORBITAL, nome, idade);
+        super(nome, idade);
+        super.modelo = Modelo.FALCAO_ORBITAL;
     }
 }
