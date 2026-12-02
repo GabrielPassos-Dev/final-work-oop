@@ -8,7 +8,7 @@ public class Holo extends Androide {
     }
 
     @Override
-    protected void atualizarFirmware(){
+    protected void acaoDeFirmware(){
         addEstabilidade(5);
     }
 

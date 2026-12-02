@@ -8,7 +8,7 @@ public class Sentinela extends Androide {
     }
 
     @Override
-    protected void atualizarFirmware(){
+    protected void acaoDeFirmware(){
         addLubrificacao(5);
     }
 

@@ -8,7 +8,7 @@ public class Tita extends Androide {
     }
 
     @Override
-    protected void atualizarFirmware(){
+    protected void acaoDeFirmware(){
         addBateria(5);
     }
 
