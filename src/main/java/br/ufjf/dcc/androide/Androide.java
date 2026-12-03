@@ -16,9 +16,10 @@ public abstract class Androide {
     public static final int LIMITE_RECARGA_E_LUBRIFICACAO = 90;
     public static final int NIVEIS_POR_COMPETICAO = 15;
 
-    protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {}
+    protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {
+    }
 
-    protected Modelo modelo;
+    private Modelo modelo;
     private final String nome;
     private final int idade;
     private int nivel, experiencia, bateria, lubrificacao, estabilidade;
@@ -116,16 +117,16 @@ public abstract class Androide {
 
         if (nivel <= 0 || nivel % NIVEIS_POR_COMPETICAO != 0)
             throw new NivelNaoMultiploDeQuinzeException(
-                    String.format("%s está no nibrl %d: só compete em nível multiplo de 15.", nome,
+                    String.format("%s está no nível %d: só compete em nível multiplo de 15.", nome,
                             nivel));
 
         if (niveisCompetidos.contains(nivel)) {
             throw new EstadoAtualInvalidoException(
-                    nome + "já disputou a competição do nivel " + nivel + ".");
+                    nome + "já disputou a competição do nível " + nivel + ".");
         }
 
         niveisCompetidos.add(nivel);
-        aplicarAtividade(efeitoDiagnostico());
+        aplicarAtividade(efeitoCompeticao());
     }
 
     public final void recarregar() {
@@ -159,7 +160,7 @@ public abstract class Androide {
                             nome, lubrificacao));
         }
 
-        if(Almoxarifado.verificaQuantidade(insumo) <= 0){
+        if (Almoxarifado.verificaQuantidade(insumo) <= 0) {
             throw new NaoPodeSerLubrificadoException(
                     "Não há insumos suficientes no estoque"
             );
@@ -282,7 +283,7 @@ public abstract class Androide {
         return nome.strip();
     }
 
-    private static int validarIdade(int idade){
+    private static int validarIdade(int idade) {
         if (idade < 0) {
             throw new IllegalArgumentException("Idade não pode ser negativa: " + idade);
         }
@@ -359,20 +360,24 @@ public abstract class Androide {
     public void estadoAtual() {
         System.out.println(
                 "Integridade: " + (
-                        getIntegridade() > 70 ? Estado.OPERACIONAL
-                                : getIntegridade() >= 40 ? Estado.ATENCAO
-                                : getIntegridade() > 0 ? Estado.CRITICO
-                                : Estado.DESATIVADO
+                        Estado.daIntegridade(getIntegridade())
+                )
+        );
+
+        System.out.println(
+                "Bateria: " + (
+                        Estado.daBateria(bateria)
                 )
         );
         System.out.println(
-                "Bateria: " + (bateria < 50 ? Estado.BATERIA_BAIXA : Estado.CARREGADO)
+                "Lubrificação: " + (
+                        Estado.daLubrificacao(lubrificacao)
+                )
         );
         System.out.println(
-                "Lubrificação: " + (lubrificacao < 50 ? Estado.RESSECADO : Estado.LUBRIFICADO)
-        );
-        System.out.println(
-                "Estabilidade: " + (estabilidade < 50 ? Estado.INSTAVEL : Estado.ESTAVEL)
+                "Estabilidade: " + (
+                        Estado.daEstabilidade(estabilidade)
+                )
         );
     }
 
