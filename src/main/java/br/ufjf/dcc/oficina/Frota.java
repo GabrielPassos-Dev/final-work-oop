@@ -43,7 +43,7 @@ public class Frota {
     }
 
     public long contarAtivos() {
-        return androides.stream().filter(a -> a.verificarAtividade() == true).count();
+        return androides.stream().filter(Androide::isAtivo).count();
     }
 
     public static int getTotalCriados() {

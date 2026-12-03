@@ -16,8 +16,7 @@ public abstract class Androide {
     public static final int LIMITE_RECARGA_E_LUBRIFICACAO = 90;
     public static final int NIVEIS_POR_COMPETICAO = 15;
 
-    protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {
-    }
+    protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {}
 
     protected Modelo modelo;
     private final String nome;
@@ -33,10 +32,7 @@ public abstract class Androide {
     ) {
         this.modelo = Objects.requireNonNull(modelo, "Modelo não pode ser nulo");
         this.nome = validarNome(nome);
-        if (idade < 0) {
-            throw new IllegalArgumentException("Idade não pode ser negativa: " + idade);
-        }
-        this.idade = idade;
+        this.idade = validarIdade(idade);
         this.nivel = validarFaixa("nivel", nivel);
         this.experiencia = validarFaixa("experiencia", experiencia);
         this.bateria = validarFaixa("bateria", bateria);
@@ -46,28 +42,37 @@ public abstract class Androide {
 
     // ==================================== Fábricas Estaticas ====================================
     public static Androide criar(Modelo modelo, String nome, int idade) {
-        return criar(modelo, nome, idade, 0, 0, VALOR_INICIAL, VALOR_INICIAL, VALOR_INICIAL);
+        return criar(
+                modelo, nome, idade, 0, 0, VALOR_INICIAL, VALOR_INICIAL, VALOR_INICIAL
+        );
     }
 
-    public static Androide criar(Modelo modelo, String nome, int idade, int nivel, int experiencia,
-                                 int bateria, int lubrificacao, int estabilidade) {
+    public static Androide criar(
+            Modelo modelo, String nome, int idade, int nivel, int experiencia,
+            int bateria, int lubrificacao, int estabilidade
+    ) {
         if (modelo == null) {
             throw new IllegalArgumentException("Modelo não pode ser nulo.");
         }
         return switch (modelo) {
-            case FALCAO -> new Falcao(nome, idade, nivel, experiencia, bateria, lubrificacao,
-                    estabilidade);
-            case FALCAO_ORBITAL ->
-                    new FalcaoOrbital(nome, idade, nivel, experiencia, bateria, lubrificacao,
-                            estabilidade);
-            case HOLO ->
-                    new Holo(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
-            case SENTINELA -> new Sentinela(nome, idade, nivel, experiencia, bateria, lubrificacao,
-                    estabilidade);
-            case NAUTILUS -> new Nautilus(nome, idade, nivel, experiencia, bateria, lubrificacao,
-                    estabilidade);
-            case TITA ->
-                    new Tita(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+            case FALCAO -> new Falcao(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
+            case FALCAO_ORBITAL -> new FalcaoOrbital(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
+            case HOLO -> new Holo(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
+            case SENTINELA -> new Sentinela(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
+            case NAUTILUS -> new Nautilus(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
+            case TITA -> new Tita(
+                    nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade
+            );
         };
     }
 
@@ -105,9 +110,11 @@ public abstract class Androide {
     }
 
     public final void disputarCompeticao() {
-        exigirCondicoes("disputar a competição", 40, 50, 50);
+        exigirCondicoes(
+                "disputar a competição", 40, 50, 50
+        );
 
-        if (nivel == 0 || nivel % NIVEIS_POR_COMPETICAO != 0)
+        if (nivel <= 0 || nivel % NIVEIS_POR_COMPETICAO != 0)
             throw new NivelNaoMultiploDeQuinzeException(
                     String.format("%s está no nibrl %d: só compete em nível multiplo de 15.", nome,
                             nivel));
@@ -152,12 +159,18 @@ public abstract class Androide {
                             nome, lubrificacao));
         }
 
-        if (!insumo.compativelCom(modelo)) {
+        if(Almoxarifado.verificaQuantidade(insumo) <= 0){
+            throw new NaoPodeSerLubrificadoException(
+                    "Não há insumos suficientes no estoque"
+            );
+        }
+
+        if (!Almoxarifado.compativel(insumo, modelo)) {
             throw new NaoPodeSerLubrificadoException(
                     insumo + " não é compativel com o modelo " + modelo + ".");
         }
 
-        lubrificacao = limitar(lubrificacao + insumo.getGanhoLubrificacao());
+        lubrificacao = limitar(lubrificacao + Almoxarifado.getLubrificacaoPorInsumo(insumo));
         ultimaAcaoFoiRecarga = false;
     }
 
@@ -180,8 +193,9 @@ public abstract class Androide {
             throw new IntegridadeBaixaException(nome + " está desativada e não pode " + acao + ".");
     }
 
-    private void exigirCondicoes(String acao, int integridadeMaiorQue, int bateriaMinima,
-                                 int lubrificacaoMinima) {
+    private void exigirCondicoes(
+            String acao, int integridadeMaiorQue, int bateriaMinima, int lubrificacaoMinima
+    ) {
         exigirAtivo(acao);
 
         if (getIntegridade() <= integridadeMaiorQue) {
@@ -206,6 +220,7 @@ public abstract class Androide {
 
     private void aplicarAtividade(Efeito efeito) {
         int modificador = getModificador();
+
         bateria = variar(bateria, efeito.bateria(), modificador);
         lubrificacao = variar(lubrificacao, efeito.lubrificacao(), modificador);
         estabilidade = variar(estabilidade, efeito.estabilidade(), modificador);
@@ -233,7 +248,7 @@ public abstract class Androide {
     }
 
     private static int limitar(int val) {
-        return Math.max(0, Math.min(VALOR_MAXIMO, val));
+        return Math.clamp(val, 0, VALOR_MAXIMO);
     }
 
     private void ganharExperiencia(int quantidade) {
@@ -245,7 +260,7 @@ public abstract class Androide {
         }
 
         if (nivel == VALOR_MAXIMO) {
-            experiencia = Math.max(experiencia, VALOR_MAXIMO);
+            experiencia = limitar(experiencia);
         }
     }
 
@@ -265,6 +280,14 @@ public abstract class Androide {
         }
 
         return nome.strip();
+    }
+
+    private static int validarIdade(int idade){
+        if (idade < 0) {
+            throw new IllegalArgumentException("Idade não pode ser negativa: " + idade);
+        }
+
+        return idade;
     }
 
     private static int validarFaixa(String campo, int valor) {
