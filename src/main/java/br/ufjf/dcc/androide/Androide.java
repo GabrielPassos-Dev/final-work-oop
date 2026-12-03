@@ -10,298 +10,292 @@ import java.util.Objects;
 import java.util.Set;
 
 public abstract class Androide {
+    public static final int VALOR_MAXIMO = 99;
+    public static final int VALOR_INICIAL = 80;
+    public static final int XP_POR_NIVEL = 100;
+    public static final int LIMITE_RECARGA_E_LUBRIFICACAO = 90;
+    public static final int NIVEIS_POR_COMPETICAO = 15;
+
+    protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {
+    }
+
     protected Modelo modelo;
     private final String nome;
     private final int idade;
-
     private int nivel, experiencia, bateria, lubrificacao, estabilidade;
 
-    private boolean ultimaRecarga = false;
-    private boolean ativo = true;
-    private Set<Integer> niveisCompetidos = new HashSet<>();
-
-    protected Androide(String nome, int idade) {
-        this.nome = nome;
-        this.idade = idade;
-        this.nivel = 0;
-        this.experiencia = 0;
-        this.bateria = 80;
-        this.lubrificacao = 80;
-        this.estabilidade = 80;
-    }
+    private boolean ultimaAcaoFoiRecarga = false;
+    private final Set<Integer> niveisCompetidos = new HashSet<>();
 
     protected Androide(
             Modelo modelo, String nome, int idade, int nivel, int experiencia,
             int bateria, int lubrificacao, int estabilidade
     ) {
         this.modelo = Objects.requireNonNull(modelo, "Modelo não pode ser nulo");
-        this.nome = Objects.requireNonNull(nome, "Nome não pode ser nulo");
+        this.nome = validarNome(nome);
+        if (idade < 0) {
+            throw new IllegalArgumentException("Idade não pode ser negativa: " + idade);
+        }
         this.idade = idade;
-        this.nivel = limitar99(nivel);
-        this.experiencia = limitar99(experiencia);
-        this.bateria = limitar99(bateria);
-        this.lubrificacao = limitar99(lubrificacao);
-        this.estabilidade = limitar99(estabilidade);
-        recalcularAtividade();
+        this.nivel = validarFaixa("nivel", nivel);
+        this.experiencia = validarFaixa("experiencia", experiencia);
+        this.bateria = validarFaixa("bateria", bateria);
+        this.lubrificacao = validarFaixa("lubrificacao", lubrificacao);
+        this.estabilidade = validarFaixa("estabilidade", estabilidade);
     }
 
+    // ==================================== Fábricas Estaticas ====================================
     public static Androide criar(Modelo modelo, String nome, int idade) {
+        return criar(modelo, nome, idade, 0, 0, VALOR_INICIAL, VALOR_INICIAL, VALOR_INICIAL);
+    }
+
+    public static Androide criar(Modelo modelo, String nome, int idade, int nivel, int experiencia,
+                                 int bateria, int lubrificacao, int estabilidade) {
         if (modelo == null) {
             throw new IllegalArgumentException("Modelo não pode ser nulo.");
         }
         return switch (modelo) {
-            case FALCAO -> new Falcao(nome, idade);
-            case FALCAO_ORBITAL -> new FalcaoOrbital(nome, idade);
-            case HOLO -> new Holo(nome, idade);
-            case SENTINELA -> new Sentinela(nome, idade);
-            case NAUTILUS -> new Nautilus(nome, idade);
-            case TITA -> new Tita(nome, idade);
+            case FALCAO -> new Falcao(nome, idade, nivel, experiencia, bateria, lubrificacao,
+                    estabilidade);
+            case FALCAO_ORBITAL ->
+                    new FalcaoOrbital(nome, idade, nivel, experiencia, bateria, lubrificacao,
+                            estabilidade);
+            case HOLO ->
+                    new Holo(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+            case SENTINELA -> new Sentinela(nome, idade, nivel, experiencia, bateria, lubrificacao,
+                    estabilidade);
+            case NAUTILUS -> new Nautilus(nome, idade, nivel, experiencia, bateria, lubrificacao,
+                    estabilidade);
+            case TITA ->
+                    new Tita(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
         };
     }
 
-    protected int limitar99(int valor) {
-        return Math.clamp(valor, 0, 99);
+    // ==================================== Metodos abstratos ====================================
+
+    protected abstract Efeito efeitoTreino();
+
+    protected abstract Efeito efeitoMapeamento();
+
+    protected abstract Efeito efeitoDiagnostico();
+
+    protected abstract Efeito efeitoCompeticao();
+
+    protected abstract Efeito desgastePorTurno();
+
+    protected abstract Efeito beneficioFirmware();
+
+    protected abstract int valorRecarga();
+
+    // ==================================== Atividades ====================================
+
+    public final void treinarCircuito() {
+        exigirCondicoes("treinar no circuito", 40, 20, 20);
+        aplicarAtividade(efeitoTreino());
     }
 
-    private int integridade() {
+    public final void mapearSetor() {
+        exigirCondicoes("mapear setor", 20, 15, 15);
+        aplicarAtividade(efeitoMapeamento());
+    }
+
+    public final void executarDiagnostico() {
+        exigirCondicoes("executar diagnóstico", 20, 50, 50);
+        aplicarAtividade(efeitoDiagnostico());
+    }
+
+    public final void disputarCompeticao() {
+        exigirCondicoes("disputar a competição", 40, 50, 50);
+
+        if (nivel == 0 || nivel % NIVEIS_POR_COMPETICAO != 0)
+            throw new NivelNaoMultiploDeQuinzeException(
+                    String.format("%s está no nibrl %d: só compete em nível multiplo de 15.", nome,
+                            nivel));
+
+        if (niveisCompetidos.contains(nivel)) {
+            throw new EstadoAtualInvalidoException(
+                    nome + "já disputou a competição do nivel " + nivel + ".");
+        }
+
+        niveisCompetidos.add(nivel);
+        aplicarAtividade(efeitoDiagnostico());
+    }
+
+    public final void recarregar() {
+        exigirAtivo("recarregar");
+
+        if (ultimaAcaoFoiRecarga) {
+            throw new UltimaRecargaException(nome +
+                    " acabou de recarregar: faça outra atividade antes de recarregar de novo.");
+        }
+
+        if (bateria >= LIMITE_RECARGA_E_LUBRIFICACAO) {
+            throw new EstadoAtualInvalidoException(
+                    String.format("%s está com a bateria em %d: só recarrega abaixo de 90.",
+                            nome, bateria));
+        }
+
+        bateria = limitar(bateria + valorRecarga());
+        ultimaAcaoFoiRecarga = true;
+    }
+
+    public final void lubrificar(Insumo insumo) {
+        if (insumo == null) {
+            throw new IllegalArgumentException("isumo nao pode ser nulo");
+        }
+
+        exigirAtivo("ser lubrificado");
+
+        if (lubrificacao >= LIMITE_RECARGA_E_LUBRIFICACAO) {
+            throw new NaoPodeSerLubrificadoException(
+                    String.format("%s está com lubrificação em %d: só lubrifica abaixo de 90.",
+                            nome, lubrificacao));
+        }
+
+        if (!insumo.compativelCom(modelo)) {
+            throw new NaoPodeSerLubrificadoException(
+                    insumo + " não é compativel com o modelo " + modelo + ".");
+        }
+
+        lubrificacao = limitar(lubrificacao + insumo.getGanhoLubrificacao());
+        ultimaAcaoFoiRecarga = false;
+    }
+
+    public final void sofrerDesgaste() {
+        if (isAtivo()) {
+            aplicarSemModificador(desgastePorTurno());
+        }
+    }
+
+    protected final void aplicarHabilidade(String habilidade, Efeito efeito) {
+        exigirAtivo(habilidade);
+        aplicarSemModificador(efeito);
+        ultimaAcaoFoiRecarga = false;
+    }
+
+    // ==================================== Regras internas ====================================
+
+    private void exigirAtivo(String acao) {
+        if (!isAtivo())
+            throw new IntegridadeBaixaException(nome + " está desativada e não pode " + acao + ".");
+    }
+
+    private void exigirCondicoes(String acao, int integridadeMaiorQue, int bateriaMinima,
+                                 int lubrificacaoMinima) {
+        exigirAtivo(acao);
+
+        if (getIntegridade() <= integridadeMaiorQue) {
+            throw new IntegridadeBaixaException(
+                    String.format("%s não pode %s: integridade %d (precisa ser maior que %d)", nome,
+                            acao, getIntegridade(), integridadeMaiorQue));
+        }
+
+        if (bateria < bateriaMinima) {
+            throw new BateriaBaixaException(
+                    String.format("%s não pode %s: bateria %d (precisa ser pelo menso %d", nome,
+                            acao, bateria, bateriaMinima));
+        }
+
+        if (lubrificacao < lubrificacaoMinima) {
+            throw new LubrificacaoBaixaException(
+                    String.format("%s não pode %s: lubrificação %d (precisa ser pelo menso %d",
+                            nome,
+                            acao, lubrificacao, lubrificacaoMinima));
+        }
+    }
+
+    private void aplicarAtividade(Efeito efeito) {
+        int modificador = getModificador();
+        bateria = variar(bateria, efeito.bateria(), modificador);
+        lubrificacao = variar(lubrificacao, efeito.lubrificacao(), modificador);
+        estabilidade = variar(estabilidade, efeito.estabilidade(), modificador);
+
+        if (efeito.experiencia() > 0) {
+            ganharExperiencia(Math.max(0, efeito.experiencia() - modificador));
+        }
+
+        ultimaAcaoFoiRecarga = false;
+    }
+
+    private void aplicarSemModificador(Efeito efeito) {
+        bateria = limitar(bateria + efeito.bateria());
+        lubrificacao = limitar(lubrificacao + efeito.lubrificacao());
+        estabilidade = limitar(estabilidade + efeito.estabilidade());
+
+        if (efeito.experiencia() > 0) {
+            ganharExperiencia(efeito.experiencia());
+        }
+    }
+
+    private static int variar(int atual, int delta, int modificador) {
+        int ajuste = delta < 0 ? delta - modificador : delta;
+        return limitar(atual + ajuste);
+    }
+
+    private static int limitar(int val) {
+        return Math.max(0, Math.min(VALOR_MAXIMO, val));
+    }
+
+    private void ganharExperiencia(int quantidade) {
+        experiencia += quantidade;
+        while (experiencia >= XP_POR_NIVEL && nivel < VALOR_MAXIMO) {
+            experiencia -= XP_POR_NIVEL;
+            nivel++;
+            atualizarFirmware();
+        }
+
+        if (nivel == VALOR_MAXIMO) {
+            experiencia = Math.max(experiencia, VALOR_MAXIMO);
+        }
+    }
+
+    private void atualizarFirmware() {
+        if (isAtivo()) {
+            aplicarSemModificador(beneficioFirmware());
+        }
+    }
+
+    private static String validarNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("nome não pode ser vazio");
+        }
+
+        if (nome.contains(".")) {
+            throw new IllegalArgumentException("nome não pode conter '.'");
+        }
+
+        return nome.strip();
+    }
+
+    private static int validarFaixa(String campo, int valor) {
+        if (valor < 0 || valor > VALOR_MAXIMO) {
+            throw new IllegalArgumentException(campo + " fora do limite 0-99: " + valor);
+        }
+
+        return valor;
+    }
+
+    // ==================================== Consultas ====================================
+
+    public int getIntegridade() {
         return bateria == 0 || lubrificacao == 0 || estabilidade == 0 ? 0
                 : (bateria + lubrificacao + estabilidade) / 3;
     }
 
-    private void recalcularAtividade() {
-        ativo = integridade() > 0;
+    public boolean isAtivo() {
+        return getIntegridade() > 0;
     }
 
-    protected int modificador() {
+    protected int getModificador() {
         return nivel / 10;
-    }
-
-    protected void subirNivel() {
-        if (nivel < 99) nivel += 1;
-    }
-
-    // ========================================================
-    //                      Exibição
-    // ========================================================
-
-    public void informacoes() {
-        System.out.printf(
-                "%s | %s | Idade: %d | Nível: %d | XP: %d \n" +
-                        "Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
-                modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
-                integridade()
-        );
-    }
-
-    public void estadoAtual() {
-        System.out.println(
-                "Integridade: " + (
-                        integridade() > 70 ? Estado.OPERACIONAL
-                                : integridade() >= 40 ? Estado.ATENCAO
-                                : integridade() > 0 ? Estado.CRITICO
-                                : Estado.DESATIVADO
-                )
-        );
-        System.out.println(
-                "Bateria: " + (bateria < 50 ? Estado.BATERIA_BAIXA : Estado.CARREGADO)
-        );
-        System.out.println(
-                "Lubrificação: " + (lubrificacao < 50 ? Estado.RESSECADO : Estado.LUBRIFICADO)
-        );
-        System.out.println(
-                "Estabilidade: " + (estabilidade < 50 ? Estado.INSTAVEL : Estado.ESTAVEL)
-        );
-    }
-
-    // ========================================================
-    //                  Capacitações
-    // ========================================================
-
-    private void validarCondicoes(
-            String acao, int minIntegridade, int minBateria, int minLubrificacao
-    ) {
-        if (!verificarAtividade()) {
-            throw new IntegridadeBaixaException(nome + " está desativado e não pode " + acao + ".");
-        }
-        if (integridade() <= minIntegridade) {
-            throw new IntegridadeBaixaException(
-                    nome + " não pode " + acao + " por integridade baixa.");
-        }
-        if (bateria < minBateria) {
-            throw new BateriaBaixaException(nome + " não pode " + acao + " por bateria baixa.");
-        }
-        if (lubrificacao < minLubrificacao) {
-            throw new LubrificacaoBaixaException(
-                    nome + " não pode " + acao + " por lubrificação baixa.");
-        }
-    }
-
-    protected boolean aptoParaTreinarCircuito() {
-        validarCondicoes("treinar no circuito", 40, 20, 20);
-        return true;
-    }
-
-    protected boolean aptoParaMapearSetor() {
-        validarCondicoes("mapear setor", 20, 15, 15);
-        return true;
-    }
-
-    protected boolean aptoParaExecutarDiagnostico() {
-        validarCondicoes("executar diagnóstico", 20, 50, 50);
-        return true;
-    }
-
-    public void lubrificar(Insumo insumo) {
-        if (!podeSerLubrificado(insumo)) {
-            throw new NaoPodeSerLubrificadoException(
-                    nome + " não pode ser lubrificado"
-            );
-        }
-
-        int valor = Almoxarifado.getLubrificacaoPorInsumo(insumo);
-        addLubrificacao(valor);
-    }
-
-    public void recarregar() {
-        if (podeRecarregar()) {
-            int valor;
-            switch (modelo) {
-                case FALCAO -> valor = 30;
-                case HOLO -> valor = 40;
-                case NAUTILUS -> valor = 35;
-                default -> valor = 20; // Titã e Sentinela
-            }
-
-            limitar99(bateria += valor);
-
-            ultimaRecarga = true;
-        }
-    }
-
-    protected boolean aptoParaCompetir() {
-        validarCondicoes("competir", 40, 50, 50);
-
-        if (nivel <= 0 || nivel % 15 != 0) {
-            throw new NivelNaoMultiploDeQuinzeException(
-                    nome + " não pode competir no nível " + nivel +
-                            " (exige nível múltiplo de 15 maior que 0)."
-            );
-        }
-
-        if (niveisCompetidos.contains(nivel)) {
-            throw new EstadoAtualInvalidoException(
-                    nome + " já disputou a competição do nível " + nivel + "."
-            );
-        }
-
-        return true;
-    }
-
-    private void atualizarFirmware(){
-        acaoDeFirmware();
-    }
-
-    // ========================================================
-    //         Métodos abstratos das Atividades
-    // ========================================================
-
-    public abstract void treinarCircuito();
-
-    public abstract void mapearSetor();
-
-    public abstract void executarDiagnostico();
-
-    public abstract void disputarCompeticao();
-
-    protected abstract void acaoDeFirmware();
-
-    // ========================================================
-    //            Adds e Rms para Atividades
-    // ========================================================
-
-    protected void addLubrificacao(int add) {
-        lubrificacao = limitar99(lubrificacao + add);
-    }
-
-    protected void rmLubrificacao(int rm) {
-        lubrificacao = limitar99(lubrificacao - (rm + modificador()));
-        recalcularAtividade();
-    }
-
-    protected void addExperiencia(int add) {
-        experiencia += add - modificador();
-        if (experiencia > 99) {
-            experiencia = 0;
-            subirNivel();
-            atualizarFirmware();
-        }
-    }
-
-    protected void addBateria(int add) {
-        bateria = limitar99(bateria + add);
-    }
-
-    protected void rmBateria(int rm) {
-        bateria = limitar99(bateria - (rm + modificador()));
-        recalcularAtividade();
-    }
-
-    protected void addEstabilidade(int add) {
-        estabilidade = limitar99(estabilidade + add);
-    }
-
-    protected void rmEstabilidade(int rm) {
-        estabilidade = limitar99(estabilidade - (rm + modificador()));
-        recalcularAtividade();
-    }
-
-    protected void realizouAtividade() {
-        ultimaRecarga = false;
-    }
-
-    // ========================================================
-    //                      Verificações
-    // ========================================================
-
-    private boolean podeSerLubrificado(Insumo insumo) {
-        boolean compativel = Almoxarifado.compativel(insumo, modelo);
-
-        if (!compativel) return false;
-
-        if (Almoxarifado.verificaQuantidade(insumo) <= 0) return false;
-
-        return integridade() > 0 && lubrificacao < 90;
-    }
-
-    private boolean podeRecarregar() {
-        if (ultimaRecarga) {
-            throw new UltimaRecargaException(
-                    nome + " precisa realizar uma atividade antes de recarregar novamente"
-            );
-        }
-
-        if (!verificarAtividade() || bateria >= 90) {
-            throw new EstadoAtualInvalidoException("Estado atual inválido para carregamento");
-        }
-
-        return true;
-    }
-
-    public boolean verificarAtividade() {
-        recalcularAtividade();
-        return ativo;
-    }
-
-    // ========================================================
-    //                  Getters
-    // ========================================================
-
-    public String getNome() {
-        return nome;
     }
 
     public Modelo getModelo() {
         return modelo;
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public int getIdade() {
@@ -328,39 +322,62 @@ public abstract class Androide {
         return estabilidade;
     }
 
-    public boolean isUltimaRecarga() {
-        return ultimaRecarga;
+    // ==================================== Exibição ====================================
+
+    public void informacoes() {
+        System.out.printf(
+                "%s | %s | Idade: %d | Nível: %d | XP: %d \n" +
+                        "Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
+                modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade,
+                getIntegridade()
+        );
     }
 
-    public Set<Integer> getNiveisCompetidos() {
-        return niveisCompetidos;
+    public void estadoAtual() {
+        System.out.println(
+                "Integridade: " + (
+                        getIntegridade() > 70 ? Estado.OPERACIONAL
+                                : getIntegridade() >= 40 ? Estado.ATENCAO
+                                : getIntegridade() > 0 ? Estado.CRITICO
+                                : Estado.DESATIVADO
+                )
+        );
+        System.out.println(
+                "Bateria: " + (bateria < 50 ? Estado.BATERIA_BAIXA : Estado.CARREGADO)
+        );
+        System.out.println(
+                "Lubrificação: " + (lubrificacao < 50 ? Estado.RESSECADO : Estado.LUBRIFICADO)
+        );
+        System.out.println(
+                "Estabilidade: " + (estabilidade < 50 ? Estado.INSTAVEL : Estado.ESTAVEL)
+        );
     }
 
-    public boolean isAtivo() {
-        return ativo;
+    @Override
+    public String toString() {
+        return String.format("%-10s %-15s nível %2d  integridade %2d%s",
+                nome, modelo, nivel, getIntegridade(), isAtivo() ? "" : "  [DESATIVADO]");
     }
+
+    // ==================================== Igualdade ====================================
 
     @Override
     public boolean equals(Object objeto) {
         if (this == objeto) return true;
         if (!(objeto instanceof Androide outro)) return false;
-        return idade == outro.idade
+        return modelo == outro.modelo
+                && nome.equals(outro.nome)
+                && idade == outro.idade
                 && nivel == outro.nivel
                 && experiencia == outro.experiencia
                 && bateria == outro.bateria
                 && lubrificacao == outro.lubrificacao
-                && estabilidade == outro.estabilidade
-                && ultimaRecarga == outro.ultimaRecarga
-                && ativo == outro.ativo
-                && modelo == outro.modelo
-                && Objects.equals(nome, outro.nome);
+                && estabilidade == outro.estabilidade;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-                modelo, nome, idade, nivel, experiencia,
-                bateria, lubrificacao, estabilidade, ultimaRecarga, ativo
-        );
+        return Objects.hash(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao,
+                estabilidade);
     }
 }
