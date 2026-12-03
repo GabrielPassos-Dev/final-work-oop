@@ -1,0 +1,42 @@
+# Autoria do grupo 202535012-202535003-202535024
+
+## Lucas Nascimento (202535012)
+
+- **Classes e pacotes:**
+  - `almoxarifado.Almoxarifado` e `almoxarifado.Insumo`: Implementação completa do estoque, construtor, métodos estáticos e enum de insumos.
+  - `androide.Androide`: Base da classe abstrata, métodos de estado e progressão (`integridade`, `recalcularAtividade`, `modificador`, `informacoes`, `estadoAtual`), validações (`validarCondicoes`, métodos de aptidão), ações (`lubrificar`, `recarregar`), `equals` e `hashCode`.
+  - `androide.Holo`, `Nautilus`, `Sentinela` e `Tita`: Construtores e implementação dos métodos de atividades.
+  - `exceptions.BateriaBaixaException`, `IntegridadeBaixaException` e `LubrificacaoBaixaException`: Criação das exceções customizadas para atributos abaixo do esperado.
+  - Revisão geral de código e pequenas correções no projeto.
+
+- **Diagrama UML:**
+  - Representação dos modelos `Holo`, `Nautilus`, `Sentinela`, `Tita` e suas ligações.
+  - Criação da legenda e padronização de cores.
+
+- **ADRs:** autor dos ADRs `----` e `----`; revisor do ADR `----`.
+
+- **Funcionalidades:**
+  - **Gestão e progressão:** Criação de androides, cálculo de integridade, verificação de atividade, modificador por nível, progressão de XP e exibição de status.
+  - **Atividades e validações:** Validação centralizada de requisitos, aptidão para treinar, mapear, diagnosticar e competir, controles de recarga e implementação das atividades nos modelos `Holo`, `Nautilus`, `Sentinela` e `Tita`.
+  - **Almoxarifado e lubrificação:** Controle de estoque de insumos, cálculo de ganho de lubrificação, validação de compatibilidade insumo–modelo e fluxo de lubrificação (`lubrificar` e `podeSerLubrificado`).
+  - **Identificação:** Comparação personalizada via `equals` e `hashCode` em `Androide`.
+
+## Daniel Behrensdorf (202535003)
+
+- **Classes e pacotes:** ...
+
+- **Diagrama UML:** ...
+
+- **ADRs:** ...
+
+- **Funcionalidades:** ...
+
+## Gabriel Passos (202535024)
+
+- **Classes e pacotes:** ...
+
+- **Diagrama UML:** ...
+
+- **ADRs:** ...
+
+- **Funcionalidades:** ...

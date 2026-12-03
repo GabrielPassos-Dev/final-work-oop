@@ -1,56 +1,52 @@
 package br.ufjf.dcc.androide;
 
+import br.ufjf.dcc.exceptions.AndroideInativo;
+import br.ufjf.dcc.habilidade.AutoReparavel;
+
 public class Tita extends Androide {
 
-    protected Tita(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.TITA;
+    Tita(String nome, int idade, int nivel, int experiencia,
+         int bateria, int lubrificacao, int estabilidade) {
+        this(Modelo.TITA, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+    }
+
+    protected Tita(Modelo modelo, String nome, int idade, int nivel, int experiencia,
+                   int bateria, int lubrificacao, int estabilidade) {
+        super(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
     @Override
-    protected void atualizarFirmware(){
-        addBateria(5);
+    protected Efeito efeitoTreino() {
+        return new Efeito(40, -15, -25, 0);
     }
 
     @Override
-    public void disputarCompeticao() {
-        if (aptoParaCompetir()){
-            addExperiencia(65);
-            rmBateria(20);
-            rmLubrificacao(25);
-            rmEstabilidade(10);
-            realizouAtividade();
-        }
+    protected Efeito efeitoMapeamento() {
+        return new Efeito(25, -10, -15, -5);
     }
 
     @Override
-    public void treinarCircuito() {
-        if (aptoParaTreinarCircuito()){
-            addExperiencia(40);
-            rmBateria(15);
-            rmLubrificacao(25);
-            realizouAtividade();
-        }
+    protected Efeito efeitoDiagnostico() {
+        return new Efeito(0, -5, -10, 15);
     }
 
     @Override
-    public void mapearSetor() {
-        if (aptoParaMapearSetor()){
-            addExperiencia(25);
-            rmBateria(10);
-            rmLubrificacao(15);
-            rmEstabilidade(5);
-            realizouAtividade();
-        }
+    protected Efeito efeitoCompeticao() {
+        return new Efeito(65, -20, -25, -10);
     }
 
     @Override
-    public void executarDiagnostico() {
-        if (aptoParaExecutarDiagnostico()){
-            addExperiencia(15);
-            rmBateria(5);
-            rmLubrificacao(10);
-            realizouAtividade();
-        }
+    protected Efeito desgastePorTurno() {
+        return new Efeito(0, -3, -6, -1);
+    }
+
+    @Override
+    protected Efeito beneficioFirmware() {
+        return new Efeito(0, 5, 0, 0);
+    }
+
+    @Override
+    protected int valorRecarga() {
+        return 20;
     }
 }
