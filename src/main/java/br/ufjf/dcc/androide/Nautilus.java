@@ -2,56 +2,49 @@ package br.ufjf.dcc.androide;
 
 public class Nautilus extends Androide {
 
-    protected Nautilus(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.NAUTILUS;
+    Nautilus(String nome, int idade, int nivel, int experiencia,
+         int bateria, int lubrificacao, int estabilidade) {
+        this(Modelo.NAUTILUS, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+    }
+
+    protected Nautilus(Modelo modelo, String nome, int idade, int nivel, int experiencia,
+                   int bateria, int lubrificacao, int estabilidade) {
+        super(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
     @Override
-    protected void acaoDeFirmware(){
-        addBateria(3);
-        addEstabilidade(3);
+    protected Efeito efeitoTreino() {
+        return new Efeito(35, -15, -15, 0);
     }
 
     @Override
-    public void disputarCompeticao() {
-        if (aptoParaCompetir()){
-            addExperiencia(60);
-            rmBateria(20);
-            rmLubrificacao(20);
-            addEstabilidade(10);
-            realizouAtividade();
-        }
+    protected Efeito efeitoMapeamento() {
+        return new Efeito(20, -10, -10, 5);
     }
 
     @Override
-    public void treinarCircuito() {
-        if (aptoParaTreinarCircuito()){
-            addExperiencia(35);
-            rmBateria(15);
-            rmLubrificacao(15);
-            realizouAtividade();
-        }
+    protected Efeito efeitoDiagnostico() {
+        return new Efeito(0, -10, -5, 25);
     }
 
     @Override
-    public void mapearSetor() {
-        if (aptoParaMapearSetor()){
-            addExperiencia(20);
-            rmBateria(10);
-            rmLubrificacao(10);
-            addEstabilidade(5);
-            realizouAtividade();
-        }
+    protected Efeito efeitoCompeticao() {
+        return new Efeito(60, -20, -20, 10);
     }
 
     @Override
-    public void executarDiagnostico() {
-        if (aptoParaExecutarDiagnostico()){
-            addExperiencia(25);
-            rmBateria(10);
-            rmLubrificacao(5);
-            realizouAtividade();
-        }
+    protected Efeito desgastePorTurno() {
+        return new Efeito(0, -4, -3, -2);
     }
+
+    @Override
+    protected Efeito beneficioFirmware() {
+        return new Efeito(0, 3, 0, 3);
+    }
+
+    @Override
+    protected int valorRecarga() {
+        return 35;
+    }
+
 }
