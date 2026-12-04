@@ -15,7 +15,7 @@ public class Almoxarifado {
         return estoque.get(insumo);
     }
 
-    public static int getLubrificacaoPorInsumo(Insumo insumo){
+    public static int getLubrificacaoPorInsumo(Insumo insumo) {
         return switch (insumo) {
             case OLEO_AVIACAO, OLEO_SILICONE, GRAXA_ALTA_PRESSAO -> 35;
             case KIT_MANUTENCAO -> 50;
@@ -24,11 +24,11 @@ public class Almoxarifado {
     }
 
     public static boolean compativel(Insumo insumo, Modelo modelo) {
-        if (insumo == Insumo.OLEO_SINTETICO_LEVE && modelo == Modelo.FALCAO_ORBITAL)
+        if (insumo == Insumo.OLEO_SINTETICO && modelo == Modelo.FALCAO_ORBITAL)
             return false;
 
         return switch (insumo) {
-            case OLEO_SINTETICO_LEVE -> modelo == Modelo.FALCAO || modelo == Modelo.SENTINELA;
+            case OLEO_SINTETICO -> modelo == Modelo.FALCAO || modelo == Modelo.SENTINELA;
 
             case OLEO_AVIACAO -> modelo == Modelo.FALCAO || modelo == Modelo.FALCAO_ORBITAL;
 

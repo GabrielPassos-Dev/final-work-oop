@@ -3,13 +3,18 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Voador;
 
 public class Falcao extends Androide implements Voador {
-    Falcao(String nome, int idade, int nivel, int experiencia,
-           int bateria, int lubrificacao, int estabilidade) {
+
+    Falcao(
+            String nome, int idade, int nivel, int experiencia,
+            int bateria, int lubrificacao, int estabilidade
+    ) {
         this(Modelo.FALCAO, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-    protected Falcao(Modelo modelo, String nome, int idade, int nivel, int experiencia,
-                     int bateria, int lubrificacao, int estabilidade) {
+    protected Falcao(
+            Modelo modelo, String nome, int idade, int nivel, int experiencia,
+            int bateria, int lubrificacao, int estabilidade
+    ) {
         super(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
