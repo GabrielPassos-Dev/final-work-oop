@@ -18,7 +18,7 @@ public abstract class Androide {
     protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {
     }
 
-    private Modelo modelo;
+    private final Modelo modelo;
     private final String nome;
     private final int idade;
     private int nivel, experiencia, bateria, lubrificacao, estabilidade;

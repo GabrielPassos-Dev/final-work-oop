@@ -49,4 +49,6 @@ public class Frota {
     public static int getTotalCriados() {
         return totalCriados;
     }
+
+    // contarDesativados(), maiorNivel(), menorNivel(), buscarPorNome(String)
 }
