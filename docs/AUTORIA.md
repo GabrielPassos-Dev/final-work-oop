@@ -11,11 +11,15 @@
     - `androide.Holo`, `Nautilus`, `Sentinela` e `Tita`: Construtores e implementação dos métodos de atividades.
     - `exceptions.BateriaBaixaException`, `IntegridadeBaixaException` e `LubrificacaoBaixaException`: Criação das
       exceções customizadas para atributos abaixo do esperado.
-    - Revisão geral de código e pequenas correções no projeto.
+    - `arquivo.LeitorCsv`, `arquivo.EscritorCsv`, `arquivo.AndroideCsv`, `arquivo.EstoqueCsv` e
+      `arquivo.EstatisticasCsv`: Leitura e escrita de arquivos CSV sem bibliotecas externas, importação e exportação
+      de androides, carregamento do estoque inicial e exportação das estatísticas.
+    - Revisão geral de código e refatorações pontuais.
 
 - **Diagrama UML:**
     - Representação dos modelos `Holo`, `Nautilus`, `Sentinela`, `Tita` e suas ligações.
     - Criação da legenda e padronização de cores.
+    - Representação das classes do pacote de arquivo: `AndroideCsv`, `EscritorCsv`, `EstatisticasCsv`, `EstoqueCsv`, `LeitorCsv`.
 
 - **ADRs:** autor dos ADRs `----` e `----`; revisor do ADR `----`.
 
@@ -28,6 +32,8 @@
     - **Almoxarifado e lubrificação:** Controle de estoque de insumos, cálculo de ganho de lubrificação, validação de
       compatibilidade insumo–modelo e fluxo de lubrificação (`lubrificar` e `podeSerLubrificado`).
     - **Identificação:** Comparação personalizada via `equals` e `hashCode` em `Androide`.
+    - **Arquivos CSV:** Importação e exportação de androides, carregamento do estoque inicial, exportação de
+      estatísticas com nomes de arquivo com data e hora e tratamento de linhas inválidas sem encerrar o programa.
 
 ## Daniel Behrensdorf (202535003)
 
