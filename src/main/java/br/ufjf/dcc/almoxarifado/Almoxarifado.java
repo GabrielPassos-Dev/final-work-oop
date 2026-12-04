@@ -1,46 +1,47 @@
 package br.ufjf.dcc.almoxarifado;
 
-import br.ufjf.dcc.androide.Modelo;
+import br.ufjf.dcc.exceptions.NaoPodeSerLubrificadoException;
 
 import java.util.EnumMap;
 
 public class Almoxarifado {
-    private static final EnumMap<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
+    public static final int LIMITE_REPOSICAO = 3;
+    public static final int QUANTIDADE_REPOSICAO = 5;
+
+    private final EnumMap<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
 
     public Almoxarifado() {
         for (Insumo i : Insumo.values()) estoque.put(i, 0);
     }
 
-    public static int verificaQuantidade(Insumo insumo) {
+    public int getQuantidade(Insumo insumo) {
         return estoque.get(insumo);
     }
 
-    public static int getLubrificacaoPorInsumo(Insumo insumo) {
-        return switch (insumo) {
-            case OLEO_AVIACAO, OLEO_SILICONE, GRAXA_ALTA_PRESSAO -> 35;
-            case KIT_MANUTENCAO -> 50;
-            default -> 20;
-        };
+    public void definirQuantidade(Insumo insumo, int quantidade) {
+        if (quantidade < 0) {
+            throw new IllegalArgumentException("Quantidade negativa: " + quantidade);
+        }
+        estoque.put(insumo, quantidade);
     }
 
-    public static boolean compativel(Insumo insumo, Modelo modelo) {
-        if (insumo == Insumo.OLEO_SINTETICO && modelo == Modelo.FALCAO_ORBITAL)
-            return false;
+    public boolean temEstoque(Insumo insumo) {
+        return getQuantidade(insumo) > 0;
+    }
 
-        return switch (insumo) {
-            case OLEO_SINTETICO -> modelo == Modelo.FALCAO || modelo == Modelo.SENTINELA;
 
-            case OLEO_AVIACAO -> modelo == Modelo.FALCAO || modelo == Modelo.FALCAO_ORBITAL;
+    public void retirar(Insumo insumo) {
+        if (!temEstoque(insumo)) {
+            throw new NaoPodeSerLubrificadoException("Não há " + insumo + " no almoxarifado.");
+        }
+        estoque.put(insumo, getQuantidade(insumo) - 1);
+    }
 
-            case LUBRIFICANTE_GRAFITE -> modelo == Modelo.HOLO || modelo == Modelo.FALCAO_ORBITAL;
-
-            case OLEO_SILICONE -> modelo == Modelo.HOLO || modelo == Modelo.NAUTILUS;
-
-            case GRAXA_LITIO -> modelo == Modelo.SENTINELA || modelo == Modelo.TITA;
-
-            case GRAXA_ALTA_PRESSAO -> modelo == Modelo.TITA || modelo == Modelo.NAUTILUS;
-
-            default -> true;
-        };
+    public void repor() {
+        for (Insumo insumo : Insumo.values()) {
+            if (getQuantidade(insumo) < LIMITE_REPOSICAO) {
+                estoque.put(insumo, getQuantidade(insumo) + QUANTIDADE_REPOSICAO);
+            }
+        }
     }
 }
