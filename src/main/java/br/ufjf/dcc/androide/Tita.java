@@ -3,7 +3,6 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.AutoReparavel;
 
 public class Tita extends Androide implements AutoReparavel {
-    private static final String ACAO_HABILIDADE = "executar auto reparo";
 
     Tita(String nome, int idade, int nivel, int experiencia,
          int bateria, int lubrificacao, int estabilidade) {

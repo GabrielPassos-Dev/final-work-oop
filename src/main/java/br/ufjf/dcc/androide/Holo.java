@@ -3,7 +3,6 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Holografico;
 
 public class Holo extends Androide implements Holografico {
-    private static final String ACAO_HABILIDADE = "projetar holograma";
 
     Holo(String nome, int idade, int nivel, int experiencia,
            int bateria, int lubrificacao, int estabilidade) {

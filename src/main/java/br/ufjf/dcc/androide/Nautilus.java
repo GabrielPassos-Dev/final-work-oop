@@ -3,7 +3,6 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Submersivel;
 
 public class Nautilus extends Androide implements Submersivel {
-    private static final String ACAO_HABILIDADE = "submergir";
 
     Nautilus(String nome, int idade, int nivel, int experiencia,
          int bateria, int lubrificacao, int estabilidade) {

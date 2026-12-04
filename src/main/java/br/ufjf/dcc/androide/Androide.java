@@ -220,7 +220,7 @@ public abstract class Androide {
         estabilidade = variar(estabilidade, efeito.estabilidade(), modificador);
 
         if (efeito.experiencia() > 0) {
-            ganharExperiencia(Math.max(0, efeito.experiencia() - modificador));
+            ganharExperiencia(Math.max(0, efeito.experiencia()));
         }
 
         ultimaAcaoFoiRecarga = false;
@@ -246,7 +246,7 @@ public abstract class Androide {
     }
 
     private void ganharExperiencia(int quantidade) {
-        experiencia += quantidade;
+        experiencia += quantidade - getModificador();
         while (experiencia >= XP_POR_NIVEL && nivel < VALOR_MAXIMO) {
             experiencia -= XP_POR_NIVEL;
             nivel++;
