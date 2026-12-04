@@ -122,7 +122,7 @@ public abstract class Androide {
 
         if (niveisCompetidos.contains(nivel)) {
             throw new EstadoAtualInvalidoException(
-                    nome + "já disputou a competição do nível " + nivel + ".");
+                    nome + " já disputou a competição do nível " + nivel + ".");
         }
 
         niveisCompetidos.add(nivel);
@@ -166,12 +166,12 @@ public abstract class Androide {
             );
         }
 
-        if (!Almoxarifado.compativel(insumo, modelo)) {
+        if (!insumo.compativelCom(modelo)) {
             throw new NaoPodeSerLubrificadoException(
                     insumo + " não é compativel com o modelo " + modelo + ".");
         }
 
-        lubrificacao = limitar(lubrificacao + Almoxarifado.getLubrificacaoPorInsumo(insumo));
+        lubrificacao = limitar(lubrificacao + insumo.getGanhoLubrificacao());
         ultimaAcaoFoiRecarga = false;
     }
 
@@ -191,7 +191,7 @@ public abstract class Androide {
 
     private void exigirAtivo(String acao) {
         if (!isAtivo())
-            throw new IntegridadeBaixaException(nome + " está desativada e não pode " + acao + ".");
+            throw new AndroideInativo(nome + " está desativada e não pode " + acao + ".");
     }
 
     private void exigirCondicoes(
