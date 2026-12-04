@@ -1,9 +1,8 @@
 package br.ufjf.dcc.androide;
 
-import br.ufjf.dcc.exceptions.AndroideInativo;
 import br.ufjf.dcc.habilidade.AutoReparavel;
 
-public class Tita extends Androide {
+public class Tita extends Androide implements AutoReparavel {
 
     Tita(String nome, int idade, int nivel, int experiencia,
          int bateria, int lubrificacao, int estabilidade) {
@@ -13,6 +12,11 @@ public class Tita extends Androide {
     protected Tita(Modelo modelo, String nome, int idade, int nivel, int experiencia,
                    int bateria, int lubrificacao, int estabilidade) {
         super(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+    }
+
+    @Override
+    public void executarAutoReparo() {
+        aplicarHabilidade("executar auto reparo", new Efeito(0, 0 ,30, 0));
     }
 
     @Override
