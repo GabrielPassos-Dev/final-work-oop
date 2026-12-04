@@ -3,6 +3,7 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Voador;
 
 public class Falcao extends Androide implements Voador {
+    private static final String ACAO_HABILIDADE = "voar";
 
     Falcao(
             String nome, int idade, int nivel, int experiencia,
@@ -55,6 +56,7 @@ public class Falcao extends Androide implements Voador {
 
     @Override
     public void voar() {
-        aplicarHabilidade("voar", new Efeito(0, 0, 0, +10));
+        exigirAtivo(ACAO_HABILIDADE);
+        aplicarHabilidade(ACAO_HABILIDADE, new Efeito(0, 0, 0, +10));
     }
 }

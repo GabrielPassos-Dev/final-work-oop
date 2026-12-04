@@ -182,7 +182,7 @@ public abstract class Androide {
 
     // ==================================== Regras internas ====================================
 
-    private void exigirAtivo(String acao) {
+    protected void exigirAtivo(String acao) {
         if (!isAtivo())
             throw new AndroideInativoException(nome + " está desativada e não pode " + acao + ".");
     }

@@ -3,6 +3,7 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Holografico;
 
 public class Holo extends Androide implements Holografico {
+    private static final String ACAO_HABILIDADE = "projetar holograma";
 
     Holo(String nome, int idade, int nivel, int experiencia,
            int bateria, int lubrificacao, int estabilidade) {
@@ -16,7 +17,8 @@ public class Holo extends Androide implements Holografico {
 
     @Override
     public void projetarHolograma() {
-        aplicarHabilidade("projetar holograma" ,new Efeito(0, 0 ,0, 10));
+        exigirAtivo(ACAO_HABILIDADE);
+        aplicarHabilidade(ACAO_HABILIDADE ,new Efeito(0, 0 ,0, 10));
     }
 
     @Override

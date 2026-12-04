@@ -4,6 +4,7 @@ import br.ufjf.dcc.exceptions.HabilidadeIndisponivelException;
 import br.ufjf.dcc.habilidade.Autodidata;
 
 public class FalcaoOrbital extends Falcao implements Autodidata {
+    private static final String ACAO_HABILIDADE = "aprender por reforço";
     private static final int XP_APRENDIZADO = 40;
     private static final int TAMANHO_FAIXA = 10;
 
@@ -18,6 +19,7 @@ public class FalcaoOrbital extends Falcao implements Autodidata {
 
     @Override
     public void aprenderPorReforco() {
+        exigirAtivo(ACAO_HABILIDADE);
         int faixaAtual = getNivel() / TAMANHO_FAIXA;
 
         if (faixaAtual == ultimaFaixaDeAprendizado) {
@@ -27,7 +29,7 @@ public class FalcaoOrbital extends Falcao implements Autodidata {
         }
 
         aplicarHabilidade(
-                "aprender por reforço",
+                ACAO_HABILIDADE,
                 new Efeito(XP_APRENDIZADO, 0, 0, 0)
         );
 

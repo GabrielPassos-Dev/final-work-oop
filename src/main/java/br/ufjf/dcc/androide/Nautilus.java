@@ -3,6 +3,7 @@ package br.ufjf.dcc.androide;
 import br.ufjf.dcc.habilidade.Submersivel;
 
 public class Nautilus extends Androide implements Submersivel {
+    private static final String ACAO_HABILIDADE = "submergir";
 
     Nautilus(String nome, int idade, int nivel, int experiencia,
          int bateria, int lubrificacao, int estabilidade) {
@@ -11,7 +12,8 @@ public class Nautilus extends Androide implements Submersivel {
 
     @Override
     public void submergir() {
-        aplicarHabilidade("submergir", new Efeito(0, 0 ,0, 10));
+        exigirAtivo(ACAO_HABILIDADE);
+        aplicarHabilidade(ACAO_HABILIDADE, new Efeito(0, 0 ,0, 10));
     }
 
     protected Nautilus(Modelo modelo, String nome, int idade, int nivel, int experiencia,
