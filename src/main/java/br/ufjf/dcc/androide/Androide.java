@@ -191,7 +191,7 @@ public abstract class Androide {
 
     private void exigirAtivo(String acao) {
         if (!isAtivo())
-            throw new AndroideInativo(nome + " está desativada e não pode " + acao + ".");
+            throw new AndroideInativoException(nome + " está desativada e não pode " + acao + ".");
     }
 
     private void exigirCondicoes(
