@@ -176,8 +176,7 @@ public abstract class Androide {
 
     protected final void aplicarHabilidade(String habilidade, Efeito efeito) {
         exigirAtivo(habilidade);
-        aplicarSemModificador(efeito);
-        ultimaAcaoFoiRecarga = false;
+        aplicarAtividade(efeito);
     }
 
     // ==================================== Regras internas ====================================
