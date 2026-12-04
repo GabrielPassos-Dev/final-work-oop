@@ -16,6 +16,7 @@ public class FalcaoOrbital extends Falcao implements Autodidata {
         super(Modelo.FALCAO_ORBITAL, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
+    @Override
     public void aprenderPorReforco() {
         int faixaAtual = getNivel() / TAMANHO_FAIXA;
 
@@ -24,10 +25,12 @@ public class FalcaoOrbital extends Falcao implements Autodidata {
                     "%s já aprendeu por reforço na faixa de níveis %d-%d.",
                     getNome(), faixaAtual * TAMANHO_FAIXA, faixaAtual * TAMANHO_FAIXA + 9));
         }
+
         aplicarHabilidade(
                 "aprender por reforço",
                 new Efeito(XP_APRENDIZADO, 0, 0, 0)
         );
+
         ultimaFaixaDeAprendizado = faixaAtual;
     }
 }
