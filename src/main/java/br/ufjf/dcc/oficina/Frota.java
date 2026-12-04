@@ -22,8 +22,8 @@ public class Frota {
         return true;
     }
 
-    public void remover(Androide androide) {
-        androides.remove(androide);
+    public boolean remover(Androide androide) {
+        return androides.remove(androide);
     }
 
     public List<Androide> listar() {
