@@ -1,6 +1,5 @@
 package br.ufjf.dcc.androide;
 
-import br.ufjf.dcc.almoxarifado.Almoxarifado;
 import br.ufjf.dcc.almoxarifado.Insumo;
 import br.ufjf.dcc.estado.Estado;
 import br.ufjf.dcc.exceptions.*;
@@ -158,12 +157,6 @@ public abstract class Androide {
             throw new NaoPodeSerLubrificadoException(
                     String.format("%s está com lubrificação em %d: só lubrifica abaixo de 90.",
                             nome, lubrificacao));
-        }
-
-        if (Almoxarifado.verificaQuantidade(insumo) <= 0) {
-            throw new NaoPodeSerLubrificadoException(
-                    "Não há insumos suficientes no estoque"
-            );
         }
 
         if (!insumo.compativelCom(modelo)) {
