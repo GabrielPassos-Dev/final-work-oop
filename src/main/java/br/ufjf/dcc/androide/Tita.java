@@ -16,7 +16,6 @@ public class Tita extends Androide implements AutoReparavel {
 
     @Override
     public void executarAutoReparo() {
-        exigirAtivo(ACAO_HABILIDADE);
         aplicarHabilidade(ACAO_HABILIDADE, new Efeito(0, 0 ,30, 0));
     }
 

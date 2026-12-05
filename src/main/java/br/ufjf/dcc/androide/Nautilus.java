@@ -11,7 +11,6 @@ public class Nautilus extends Androide implements Submersivel {
 
     @Override
     public void submergir() {
-        exigirAtivo(ACAO_HABILIDADE);
         aplicarHabilidade(ACAO_HABILIDADE, new Efeito(0, 0 ,0, 10));
     }
 

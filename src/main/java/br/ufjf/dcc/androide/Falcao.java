@@ -55,7 +55,6 @@ public class Falcao extends Androide implements Voador {
 
     @Override
     public void voar() {
-        exigirAtivo(ACAO_HABILIDADE);
         aplicarHabilidade(ACAO_HABILIDADE, new Efeito(0, 0, 0, +10));
     }
 }

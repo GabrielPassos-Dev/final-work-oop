@@ -16,7 +16,6 @@ public class Holo extends Androide implements Holografico {
 
     @Override
     public void projetarHolograma() {
-        exigirAtivo(ACAO_HABILIDADE);
         aplicarHabilidade(ACAO_HABILIDADE ,new Efeito(0, 0 ,0, 10));
     }
 

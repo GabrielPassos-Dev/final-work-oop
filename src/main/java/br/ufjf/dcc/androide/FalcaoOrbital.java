@@ -15,7 +15,6 @@ public class FalcaoOrbital extends Falcao implements Autodidata {
 
     @Override
     public void aprenderPorReforco() {
-        exigirAtivo(ACAO_HABILIDADE_FO);
         int faixaAtual = getNivel() / TAMANHO_FAIXA;
 
         if (faixaAtual == ultimaFaixaDeAprendizado) {
