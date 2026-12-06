@@ -1,6 +1,5 @@
 package br.ufjf.dcc.androide;
 
-import br.ufjf.dcc.almoxarifado.Almoxarifado;
 import br.ufjf.dcc.almoxarifado.Insumo;
 import br.ufjf.dcc.estado.Estado;
 import br.ufjf.dcc.exceptions.*;
@@ -19,7 +18,7 @@ public abstract class Androide {
     protected record Efeito(int experiencia, int bateria, int lubrificacao, int estabilidade) {
     }
 
-    private Modelo modelo;
+    private final Modelo modelo;
     private final String nome;
     private final int idade;
     private int nivel, experiencia, bateria, lubrificacao, estabilidade;
@@ -160,12 +159,6 @@ public abstract class Androide {
                             nome, lubrificacao));
         }
 
-        if (Almoxarifado.verificaQuantidade(insumo) <= 0) {
-            throw new NaoPodeSerLubrificadoException(
-                    "Não há insumos suficientes no estoque"
-            );
-        }
-
         if (!insumo.compativelCom(modelo)) {
             throw new NaoPodeSerLubrificadoException(
                     insumo + " não é compativel com o modelo " + modelo + ".");
@@ -183,8 +176,7 @@ public abstract class Androide {
 
     protected final void aplicarHabilidade(String habilidade, Efeito efeito) {
         exigirAtivo(habilidade);
-        aplicarSemModificador(efeito);
-        ultimaAcaoFoiRecarga = false;
+        aplicarAtividade(efeito);
     }
 
     // ==================================== Regras internas ====================================
