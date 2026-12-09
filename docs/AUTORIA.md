@@ -16,6 +16,7 @@
   - Representação dos modelos `Holo`, `Nautilus`, `Sentinela`, `Tita` e suas ligações.
   - Criação da legenda e padronização de cores.
   - Representação das classes do pacote de arquivo: `AndroideCsv`, `EscritorCsv`, `EstatisticasCsv`, `EstoqueCsv`, `LeitorCsv`.
+  - Representação de `Main`, `InterfaceOficina` e `LeitorTerminal`.
 
 - **ADRs:** autor dos ADRs `0004` e `0005`; revisor do ADR `0001`.
 
@@ -29,13 +30,26 @@
 
 ## Daniel Behrensdorf (202535003)
 
-- **Classes e pacotes:** ...
+- **Classes e pacotes:**
+  - `habilidade.AutoReparavel`, `habilidade.Autodidata`, `habilidade.Holografico`, `habilidade.Submersivel` e `habilidade.Voador`: Criação das interfaces de habilidades especiais dos androides e implementação de todas as habilidades especiais nos modelos concretos.
+  - `oficina.Frota`: Criação dos métodos de estatísticas da frota, todos os definidos após o método `listar` (`estaVazia`, `getTamanho`, `contarPorModelo`, `contarAtivos`, `contarDesativados`, `getTotalCriados`, `maiorNivel` e `menorNivel`).
+  - `oficina.Frota` (importação): Implementação da importação de androides (`List`) para a frota (`adicionarTodos`).
+  - `oficina.Almoxarifado` (importação): Implementação da importação do estoque para o almoxarifado utilizando `EnumMap`.
+  - `arquivo.LeitorCsv`: Adição de `ValidarArquivo` após revisão dos arquivos.
 
-- **Diagrama UML:** ...
+- **Diagrama UML:**
+  - Representação das classes `Androide` e do record `Efeito`.
+  - Representação de `Oficina` e `Frota`.
+  - Representação dos enums `Modelo` e `Estado`.
 
-- **ADRs:** ...
+- **ADRs:** autor dos ADRs `0002` e `0006`; revisor dos ADRs `0003` e `0005`.
 
-- **Funcionalidades:** ...
+- **Funcionalidades:**
+  - **Habilidades especiais:** Implementação das habilidades especiais dos androides (auto-reparo, autodidatismo, holografia, submersão e voo) por meio de interfaces dedicadas.
+  - **Estatísticas da frota:** Contagem total, por modelo, de androides ativos e desativados, total de androides criados e identificação dos androides de maior e menor nível.
+  - **Importação para a frota:** Inclusão em lote de androides importados na `Frota`.
+  - **Importação de estoque:** Carregamento do estoque inicial no `Almoxarifado` via `EnumMap`.
+  - **Validação de arquivos:** Validação dos arquivos CSV lidos por `LeitorCsv` (`ValidarArquivo`), evitando o processamento de arquivos inválidos.
 
 ## Gabriel Passos (202535024)
 
@@ -55,6 +69,8 @@
 
 - **Diagrama UML:**
   - Representação dos modelos `Falcao`, `FalcaoOrbital` e suas ligações.
+  - Representação de todas as interfaces de habilidades especiais (`AutoReparavel`, `Autodidata`, `Holografico`, `Submersivel`, `Voador`).
+  - Representação de `Almoxarifado` e do enum `Insumo`.
 
 - **ADRs:** ...
 
