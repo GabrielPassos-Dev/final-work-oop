@@ -25,4 +25,4 @@ As classes concretas `Falcao`, `Holo`, `Sentinela`, `Nautilus` e `Tita` estendem
 - A inclusão de um novo modelo requer criar uma subclasse, adicioná-lo ao enum `Modelo` e atualizar o `switch` em `Androide.criar(...)`.
 
 ## Classes e pacotes afetados
-`br.ufjf.dcc.androide.Androide`, `br.ufjf.dcc.androide.Modelo`, `br.ufjf.dcc.androide.Falcao`, `br.ufjf.dcc.androide.FalcaoOrbital`, `br.ufjf.dcc.androide.Holo`, `br.ufjf.dcc.androide.Sentinela`, `br.ufjf.dcc.androide.Nautilus`, `br.ufjf.dcc.androide.Tita`, `br.ufjf.dcc.almoxarifado.Insumo`
+`br.ufjf.dcc.androide.Androide`, `br.ufjf.dcc.androide.Modelo`, `br.ufjf.dcc.androide.Falcao`, `br.ufjf.dcc.androide.FalcaoOrbital`, `br.ufjf.dcc.androide.Holo`, `br.ufjf.dcc.androide.Sentinela`, `br.ufjf.dcc.androide.Nautilus`, `br.ufjf.dcc.androide.Tita`, `br.ufjf.dcc.oficina.Insumo`

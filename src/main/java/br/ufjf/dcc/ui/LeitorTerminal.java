@@ -4,11 +4,7 @@ import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class LeitorTerminal {
-    private final Scanner scanner;
-
-    public LeitorTerminal() {
-        this.scanner = new Scanner(System.in);
-    }
+    private final Scanner scanner = new Scanner(System.in);
 
     public String lerLinha(String prompt) {
         System.out.print(prompt);
@@ -24,15 +20,14 @@ public class LeitorTerminal {
             if (!entrada.isBlank()) {
                 return entrada;
             }
-            System.out.println("Entrada vazia. Por favor, digite um valor válido.");
+            System.out.println("Entrada vazia. Digite um valor válido.");
         }
     }
 
     public int lerInteiro(String prompt) {
         while (true) {
-            String entrada = lerLinha(prompt);
             try {
-                return Integer.parseInt(entrada);
+                return Integer.parseInt(lerLinha(prompt));
             } catch (NumberFormatException e) {
                 System.out.println("Entrada inválida: digite um número inteiro.");
             }
@@ -61,11 +56,8 @@ public class LeitorTerminal {
 
     public void aguardarEnter() {
         System.out.print("\nPressione ENTER para continuar...");
-        try {
-            if (scanner.hasNextLine()) {
-                scanner.nextLine();
-            }
-        } catch (NoSuchElementException | IllegalStateException ignored) {
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
         }
     }
 }

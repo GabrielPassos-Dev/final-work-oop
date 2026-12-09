@@ -1,21 +1,22 @@
 package br.ufjf.dcc.arquivo;
 
-import br.ufjf.dcc.almoxarifado.Insumo;
+import br.ufjf.dcc.oficina.Insumo;
 
 import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 
 public class EstoqueCsv {
 
     public static final Path ARQUIVO_INICIAL = Path.of("dados", "estoque.csv");
     private static final int QUANTIDADE_COLUNAS = 2;
 
-    private EstoqueCsv() {}
+    public static EnumMap<Insumo, Integer> importar(){
+        return importar(ARQUIVO_INICIAL);
+    }
 
-    public static Map<Insumo, Integer> carregar(Path caminho) {
-        Map<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
+    public static EnumMap<Insumo, Integer> importar(Path caminho) {
+        EnumMap<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
         for (Insumo insumo : Insumo.values()) {
             estoque.put(insumo, 0);
         }
@@ -38,9 +39,8 @@ public class EstoqueCsv {
     }
 
     private static Insumo lerInsumo(String texto) {
-        String nomeNoEnum = texto.equals("OLEO_SINTETICO") ? "OLEO_SINTETICO_LEVE" : texto;
         try {
-            return Insumo.valueOf(nomeNoEnum);
+            return Insumo.valueOf(texto);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("insumo desconhecido '" + texto + "'");
         }

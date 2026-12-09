@@ -13,7 +13,6 @@ public enum Estado {
     ESTAVEL("Estável");
 
     private static final int LIMITE = 50;
-
     private final String descricao;
 
     Estado(String descricao) {
@@ -27,17 +26,9 @@ public enum Estado {
         return DESATIVADO;
     }
 
-    public static Estado daBateria(int bateria) {
-        return bateria < LIMITE ? BATERIA_BAIXA : CARREGADO;
-    }
-
-    public static Estado daLubrificacao(int lubrificacao) {
-        return lubrificacao < LIMITE ? RESSECADO : LUBRIFICADO;
-    }
-
-    public static Estado daEstabilidade(int estabilidade) {
-        return estabilidade < LIMITE ? INSTAVEL : ESTAVEL;
-    }
+    public static Estado daBateria(int bateria)           { return bateria < LIMITE ? BATERIA_BAIXA : CARREGADO; }
+    public static Estado daLubrificacao(int lubrificacao) { return lubrificacao < LIMITE ? RESSECADO : LUBRIFICADO; }
+    public static Estado daEstabilidade(int estabilidade) { return estabilidade < LIMITE ? INSTAVEL : ESTAVEL; }
 
     @Override
     public String toString() {

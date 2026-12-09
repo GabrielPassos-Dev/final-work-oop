@@ -3,37 +3,29 @@
 ## Lucas Nascimento (202535012)
 
 - **Classes e pacotes:**
-  - `almoxarifado.Almoxarifado` e `almoxarifado.Insumo`: Implementação completa do estoque, construtor, métodos
-    estáticos e enum de insumos.
-  - `androide.Androide`: Base da classe abstrata, métodos de estado e progressão (`integridade`,
-    `recalcularAtividade`, `modificador`, `informacoes`, `estadoAtual`), validações (`validarCondicoes`, métodos de
-    aptidão), ações (`lubrificar`, `recarregar`), `equals` e `hashCode`.
-  - `androide.Holo`, `Nautilus`, `Sentinela` e `Tita`: Construtores e implementação dos métodos de atividades.
-  - `exceptions.BateriaBaixaException`, `IntegridadeBaixaException` e `LubrificacaoBaixaException`: Criação das
-    exceções customizadas para atributos abaixo do esperado.
-  - `arquivo.LeitorCsv`, `arquivo.EscritorCsv`, `arquivo.AndroideCsv`, `arquivo.EstoqueCsv` e
-    `arquivo.EstatisticasCsv`: Leitura e escrita de arquivos CSV sem bibliotecas externas, importação e exportação
-    de androides, carregamento do estoque inicial e exportação das estatísticas.
-  - Revisão geral de código e refatorações pontuais.
+  - `Main`: Ponto de entrada da aplicação e inicialização da `Oficina` com a interface de console.
+  - `ui.InterfaceOficina` e `ui.LeitorTerminal`: Interface interativa de terminal cobrindo as 18 ações obrigatórias, leitura segura de entradas e exibição de estatísticas e mensagens.
+  - `oficina.Almoxarifado` e `oficina.Insumo`: Implementação base do estoque, construtor, regras de reposição e enum de insumos.
+  - `androide.Androide`, `androide.Modelo` e `estado.Estado`: Base da classe abstrata, cálculo de integridade, modificador por nível, progressão, exibição (`informacoes`, `estadoAtual`), enum de modelos/estados, `equals` e `hashCode`.
+  - `androide.Holo`, `Nautilus`, `Sentinela` e `Tita`: Estrutura inicial dos modelos concretos e implementação das atividades.
+  - `exceptions.*` (`AndroideInativoException`, `ArquivoInvalidoException`, `BateriaBaixaException`, `EstadoAtualInvalidoException`, `HabilidadeIndisponivelException`, `IntegridadeBaixaException`, `LubrificacaoBaixaException`, `NaoPodeSerLubrificadoException`, `NivelNaoMultiploDeQuinzeException`, `UltimaRecargaException`): Exceções de domínio para validações e leitura de arquivos.
+  - `arquivo.LeitorCsv`, `arquivo.EscritorCsv`, `arquivo.AndroideCsv`, `arquivo.EstoqueCsv` e `arquivo.EstatisticasCsv`: Leitura e escrita de arquivos CSV sem bibliotecas externas, importação e exportação de androides, carregamento do estoque inicial e exportação das estatísticas.
+  - Revisão geral, simplificação e correções de bugs no projeto.
 
 - **Diagrama UML:**
   - Representação dos modelos `Holo`, `Nautilus`, `Sentinela`, `Tita` e suas ligações.
   - Criação da legenda e padronização de cores.
   - Representação das classes do pacote de arquivo: `AndroideCsv`, `EscritorCsv`, `EstatisticasCsv`, `EstoqueCsv`, `LeitorCsv`.
 
-- **ADRs:** autor dos ADRs `----` e `----`; revisor do ADR `----`.
+- **ADRs:** autor dos ADRs `0004` e `0005`; revisor do ADR `0001`.
 
 - **Funcionalidades:**
-  - **Gestão e progressão:** Criação de androides, cálculo de integridade, verificação de atividade, modificador por
-    nível, progressão de XP e exibição de status.
-  - **Atividades e validações:** Validação centralizada de requisitos, aptidão para treinar, mapear, diagnosticar e
-    competir, controles de recarga e implementação das atividades nos modelos `Holo`, `Nautilus`, `Sentinela` e
-    `Tita`.
-  - **Almoxarifado e lubrificação:** Controle de estoque de insumos, cálculo de ganho de lubrificação, validação de
-    compatibilidade insumo–modelo e fluxo de lubrificação (`lubrificar` e `podeSerLubrificado`).
-  - **Identificação:** Comparação personalizada via `equals` e `hashCode` em `Androide`.
-  - **Arquivos CSV:** Importação e exportação de androides, carregamento do estoque inicial, exportação de
-    estatísticas com nomes de arquivo com data e hora e tratamento de linhas inválidas sem encerrar o programa.
+  - **Interface de console e usabilidade:** Menu completo das 18 ações, seleção por índice, leitura tolerante a falhas de entrada e feedback de evolução/turnos/erros.
+  - **Gestão e progressão:** Criação de androides, cálculo de integridade, verificação de atividade, modificador por nível, progressão de XP e exibição de status.
+  - **Atividades e validações:** Validação centralizada de requisitos, aptidão para treinar, mapear, diagnosticar e competir, controles de recarga e tratamento por exceções.
+  - **Almoxarifado e lubrificação:** Controle de estoque de insumos, cálculo de ganho de lubrificação e fluxo de lubrificação.
+  - **Identificação:** Comparação personalizada via `equals` e `hashCode` considerando todos os 8 atributos em `Androide`.
+  - **Arquivos CSV:** Importação e exportação de androides, carregamento do estoque inicial, exportação de estatísticas com nomes únicos por data/hora e tratamento de linhas inválidas sem encerrar o programa.
 
 ## Daniel Behrensdorf (202535003)
 

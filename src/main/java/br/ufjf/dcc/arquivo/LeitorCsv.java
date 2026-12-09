@@ -1,8 +1,11 @@
 package br.ufjf.dcc.arquivo;
 
+import br.ufjf.dcc.exceptions.ArquivoInvalidoException;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +14,45 @@ public class LeitorCsv {
 
     public static final String SEPARADOR = ";";
 
-    private LeitorCsv() {}
+    /**
+     * Converte o texto digitado em Path e valida se aponta para um arquivo legível.
+     */
+    public static Path validarArquivo(String texto) {
+        String limpo = texto.strip();
+        boolean entreAspas = limpo.length() >= 2
+                && ((limpo.startsWith("\"") && limpo.endsWith("\""))
+                || (limpo.startsWith("'") && limpo.endsWith("'")));
+        if (entreAspas) {
+            limpo = limpo.substring(1, limpo.length() - 1).strip();
+        }
+
+        if (limpo.isEmpty()) {
+            throw new ArquivoInvalidoException("O caminho do arquivo não pode ser vazio.");
+        }
+
+        Path caminho;
+        try {
+            caminho = Path.of(limpo);
+        } catch (InvalidPathException e) {
+            throw new ArquivoInvalidoException("Caminho inválido: " + limpo);
+        }
+        return validarArquivo(caminho);
+    }
+
+
+    public static Path validarArquivo(Path caminho) {
+        if (!Files.exists(caminho)) {
+            throw new ArquivoInvalidoException("Arquivo não encontrado: " + caminho.toAbsolutePath());
+        }
+        if (Files.isDirectory(caminho)) {
+            throw new ArquivoInvalidoException("O caminho aponta para uma pasta, não para um arquivo: "
+                    + caminho.toAbsolutePath());
+        }
+        if (!Files.isReadable(caminho)) {
+            throw new ArquivoInvalidoException("Sem permissão para ler o arquivo: " + caminho.toAbsolutePath());
+        }
+        return caminho;
+    }
 
     public static List<String[]> ler(Path caminho, int quantidadeColunas) {
         List<String[]> linhas = new ArrayList<>();
@@ -23,6 +64,11 @@ public class LeitorCsv {
 
         try {
             List<String> todasAsLinhas = Files.readAllLines(caminho, StandardCharsets.UTF_8);
+
+            if (todasAsLinhas.isEmpty()) {
+                System.out.println("Arquivo vazio: " + caminho);
+                return linhas;
+            }
 
             for (int i = 1; i < todasAsLinhas.size(); i++) {
                 String linha = todasAsLinhas.get(i);
