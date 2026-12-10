@@ -1,56 +1,22 @@
 package br.ufjf.dcc.androide;
 
+/**
+ * Modelo Sentinela: androide de vigilância noturna de baixo consumo.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class Sentinela extends Androide {
 
-    protected Sentinela(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.SENTINELA;
+    Sentinela(String nome, int idade, int nivel, int experiencia,
+              int bateria, int lubrificacao, int estabilidade) {
+        super(Modelo.SENTINELA, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-    @Override
-    protected void acaoDeFirmware(){
-        addLubrificacao(5);
-    }
-
-    @Override
-    public void disputarCompeticao() {
-        if (aptoParaCompetir()){
-            addExperiencia(50);
-            rmBateria(15);
-            rmLubrificacao(15);
-            addEstabilidade(5);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void treinarCircuito() {
-        if (aptoParaTreinarCircuito()){
-            addExperiencia(25);
-            rmBateria(10);
-            rmLubrificacao(10);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void mapearSetor() {
-        if (aptoParaMapearSetor()){
-            addExperiencia(15);
-            rmBateria(5);
-            rmLubrificacao(5);
-            addEstabilidade(5);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void executarDiagnostico() {
-        if (aptoParaExecutarDiagnostico()){
-            addExperiencia(15);
-            rmBateria(5);
-            rmLubrificacao(5);
-            realizouAtividade();
-        }
-    }
+    @Override protected Efeito efeitoTreino()      { return new Efeito(25, -10, -10, 0); }
+    @Override protected Efeito efeitoMapeamento()  { return new Efeito(15, -5, -5, 5); }
+    @Override protected Efeito efeitoDiagnostico() { return new Efeito(0, -5, -5, 15); }
+    @Override protected Efeito efeitoCompeticao()  { return new Efeito(50, -15, -15, 5); }
+    @Override protected Efeito desgastePorTurno()  { return new Efeito(0, -2, -2, -2); }
+    @Override protected Efeito beneficioFirmware() { return new Efeito(0, 0, 5, 0); }
+    @Override protected int valorRecarga()         { return 20; }
 }

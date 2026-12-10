@@ -2,47 +2,34 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.habilidade.Voador;
 
+/**
+ * Modelo Falcão: androide de resgate equipado com propulsores de voo.
+ *
+ * @author Gabriel Passos (202535024)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Falcao extends Androide implements Voador {
 
-    protected Falcao(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.FALCAO;
+    Falcao(String nome, int idade, int nivel, int experiencia,
+           int bateria, int lubrificacao, int estabilidade) {
+        this(Modelo.FALCAO, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-    @Override
-    protected void acaoDeFirmware() {
-        super.addBateria(5);
+    protected Falcao(Modelo modelo, String nome, int idade, int nivel, int experiencia,
+                     int bateria, int lubrificacao, int estabilidade) {
+        super(modelo, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-
-    @Override
-    public void treinarCircuito() {
-
-    }
-
-    @Override
-    public void mapearSetor() {
-
-    }
-
-    @Override
-    public void executarDiagnostico() {
-
-    }
-
-    @Override
-    public void disputarCompeticao() {
-
-    }
+    @Override protected Efeito efeitoTreino()      { return new Efeito(45, -25, -15, 0); }
+    @Override protected Efeito efeitoMapeamento()  { return new Efeito(25, -15, -10, 5); }
+    @Override protected Efeito efeitoDiagnostico() { return new Efeito(0, -10, -5, 20); }
+    @Override protected Efeito efeitoCompeticao()  { return new Efeito(70, -30, -20, 10); }
+    @Override protected Efeito desgastePorTurno()  { return new Efeito(0, -5, -4, -2); }
+    @Override protected Efeito beneficioFirmware() { return new Efeito(0, 5, 0, 0); }
+    @Override protected int valorRecarga()         { return 30; }
 
     @Override
     public void voar() {
-        if (!super.verificarAtividade()) {
-            System.out.println("Inpossivel de voar, androide: " + super.nome + " inativo");
-            return;
-        }
-
-        super.addEstabilidade(10);
-        super.realizouAtividade();
+        aplicarHabilidade("voar", new Efeito(0, 0, 0, 10));
     }
 }

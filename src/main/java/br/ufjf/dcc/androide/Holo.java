@@ -1,56 +1,30 @@
 package br.ufjf.dcc.androide;
 
-public class Holo extends Androide {
+import br.ufjf.dcc.habilidade.Holografico;
 
-    protected Holo(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.HOLO;
+/**
+ * Modelo Holo: androide de recepção equipado com projetor holográfico.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
+public class Holo extends Androide implements Holografico {
+
+    Holo(String nome, int idade, int nivel, int experiencia,
+         int bateria, int lubrificacao, int estabilidade) {
+        super(Modelo.HOLO, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-    @Override
-    protected void acaoDeFirmware(){
-        addEstabilidade(5);
-    }
+    @Override protected Efeito efeitoTreino()      { return new Efeito(35, -25, -10, 0); }
+    @Override protected Efeito efeitoMapeamento()  { return new Efeito(20, -20, -5, 10); }
+    @Override protected Efeito efeitoDiagnostico() { return new Efeito(0, -10, -5, 35); }
+    @Override protected Efeito efeitoCompeticao()  { return new Efeito(55, -35, -15, 15); }
+    @Override protected Efeito desgastePorTurno()  { return new Efeito(0, -8, -2, -3); }
+    @Override protected Efeito beneficioFirmware() { return new Efeito(0, 0, 0, 5); }
+    @Override protected int valorRecarga()         { return 40; }
 
     @Override
-    public void disputarCompeticao() {
-        if (aptoParaCompetir()){
-            addExperiencia(55);
-            rmBateria(35);
-            rmLubrificacao(15);
-            addEstabilidade(15);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void treinarCircuito() {
-        if (aptoParaTreinarCircuito()){
-            addExperiencia(35);
-            rmBateria(25);
-            rmLubrificacao(10);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void mapearSetor() {
-        if (aptoParaMapearSetor()){
-            addExperiencia(20);
-            rmBateria(20);
-            rmLubrificacao(5);
-            addEstabilidade(10);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void executarDiagnostico() {
-        if (aptoParaExecutarDiagnostico()){
-            addExperiencia(35);
-            rmBateria(10);
-            rmLubrificacao(5);
-            realizouAtividade();
-        }
+    public void projetarHolograma() {
+        aplicarHabilidade("projetar holograma", new Efeito(0, 0, 0, 10));
     }
 }

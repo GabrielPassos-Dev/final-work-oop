@@ -1,56 +1,30 @@
 package br.ufjf.dcc.androide;
 
-public class Tita extends Androide {
+import br.ufjf.dcc.habilidade.AutoReparavel;
 
-    protected Tita(String nome, int idade) {
-        super(nome, idade);
-        super.modelo = Modelo.TITA;
+/**
+ * Modelo Titã: androide industrial de carga pesada com capacidade de auto-reparo.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
+public class Tita extends Androide implements AutoReparavel {
+
+    Tita(String nome, int idade, int nivel, int experiencia,
+         int bateria, int lubrificacao, int estabilidade) {
+        super(Modelo.TITA, nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
     }
 
-    @Override
-    protected void acaoDeFirmware(){
-        addBateria(5);
-    }
+    @Override protected Efeito efeitoTreino()      { return new Efeito(40, -15, -25, 0); }
+    @Override protected Efeito efeitoMapeamento()  { return new Efeito(25, -10, -15, -5); }
+    @Override protected Efeito efeitoDiagnostico() { return new Efeito(0, -5, -10, 15); }
+    @Override protected Efeito efeitoCompeticao()  { return new Efeito(65, -20, -25, -10); }
+    @Override protected Efeito desgastePorTurno()  { return new Efeito(0, -3, -6, -1); }
+    @Override protected Efeito beneficioFirmware() { return new Efeito(0, 5, 0, 0); }
+    @Override protected int valorRecarga()         { return 20; }
 
     @Override
-    public void disputarCompeticao() {
-        if (aptoParaCompetir()){
-            addExperiencia(65);
-            rmBateria(20);
-            rmLubrificacao(25);
-            rmEstabilidade(10);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void treinarCircuito() {
-        if (aptoParaTreinarCircuito()){
-            addExperiencia(40);
-            rmBateria(15);
-            rmLubrificacao(25);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void mapearSetor() {
-        if (aptoParaMapearSetor()){
-            addExperiencia(25);
-            rmBateria(10);
-            rmLubrificacao(15);
-            rmEstabilidade(5);
-            realizouAtividade();
-        }
-    }
-
-    @Override
-    public void executarDiagnostico() {
-        if (aptoParaExecutarDiagnostico()){
-            addExperiencia(15);
-            rmBateria(5);
-            rmLubrificacao(10);
-            realizouAtividade();
-        }
+    public void executarAutoReparo() {
+        aplicarHabilidade("executar auto-reparo", new Efeito(0, 0, 30, 0));
     }
 }
