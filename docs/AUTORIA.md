@@ -72,6 +72,7 @@
   - Representação de todas as interfaces de habilidades especiais (`AutoReparavel`, `Autodidata`, `Holografico`, `Submersivel`, `Voador`).
   - Representação de `Almoxarifado` e do enum `Insumo`.
 
-- **ADRs:** ...
+- **ADRs:** autor dos ADRs `0001` e `0003`; revisor dos ADRs `0002` e `0004`.
+
 
 - **Funcionalidades:** ...
