@@ -54,16 +54,21 @@
 ## Gabriel Passos (202535024)
 
 - **Classes e pacotes:**
-  - `almoxarifado.Insumo`: Refatoração e segregação de responsabilidade, uso de ENUM com construtor, atributos e
-    metodos
-  - `androide.Androide`: Refatoração com abstração de metodos (`criar`, `efeitoTreino`, `efeitoDiagnostico`,
-    `efeitoMapeamento`, `efeitoCompeticao`, `desgastePorTurno`, `beneficioFirmware`, `valorRecarga`), regras internas
-    refatoradas (exigencia de projeto, ex: `exigirAtivo`, validação de projeto, ex: `validarNome`, aplicação de
-    projeto, ex: `aplicarAtividade`).
-  - `androide.Falcao`, `androide.FalcaoOrbital`: Construtores e implementação dos métodos de aplicação dos efeitos da atividade.
-  - `oficina.Frota` : Implementação completa de metodos, atributos e para controle de frota de androide.
-  - `oficina.Oficina` : Implementação completa de metodos, atributos, dependencias para controle de fluxo da oficina e passagem de tempo.
-  - `docs.REQUISITOS-Oficina-de-Androides` : Definição de documentação sobre requisitos de projeto.
+  - `oficina.Insumo`: Refatoração e segregação de responsabilidade, uso de enum com construtor, atributos e
+    métodos (`getGanhoLubrificacao`, `compativelCom`).
+  - `oficina.Almoxarifado`: Conversão de classe estática para instância, com controle de estoque (`getQuantidade`,
+    `temEstoque`, `retirar`) e regra de reposição (`repor`).
+  - `androide.Androide`: Refatoração para classe abstrata com fábrica estática (`criar`) e abstração de métodos
+    (`efeitoTreino`, `efeitoDiagnostico`, `efeitoMapeamento`, `efeitoCompeticao`, `desgastePorTurno`,
+    `beneficioFirmware`, `valorRecarga`), regras internas refatoradas (exigência de projeto, ex.: `exigirAtivo`;
+    validação de projeto, ex.: `validarNome`; aplicação de projeto, ex.: `aplicarAtividade`) e aplicação do
+    modificador de nível nas habilidades especiais (`aplicarHabilidade`).
+  - `androide.Falcao`, `androide.FalcaoOrbital`: Construtores e implementação dos métodos de aplicação dos efeitos da
+    atividade e das habilidades especiais (`voar` e `aprenderPorReforco`).
+  - `habilidade.Voador` e `habilidade.Autodidata`: Definição dos métodos das interfaces.
+  - `oficina.Frota`: Implementação completa de métodos e atributos para controle da frota de androides.
+  - `oficina.Oficina`: Implementação completa de métodos, atributos e dependências para controle de fluxo da oficina e passagem de tempo.
+  - `docs/REQUISITOS-Oficina-de-Androides.md`: Definição da documentação sobre os requisitos do projeto.
   - Definição de estrutura de projeto e documentação.
   - Revisão geral de código, refatoração e correções no projeto.
 
@@ -72,7 +77,14 @@
   - Representação de todas as interfaces de habilidades especiais (`AutoReparavel`, `Autodidata`, `Holografico`, `Submersivel`, `Voador`).
   - Representação de `Almoxarifado` e do enum `Insumo`.
 
-- **ADRs:** autor dos ADRs `0001` e `0003`; revisor dos ADRs `0002` e `0004`.
+- **ADRs:** autor dos ADRs `0001`, `0003` e `0007`; revisor dos ADRs `0002`, `0004` e `0006`.
 
-
-- **Funcionalidades:** ...
+- **Funcionalidades:**
+  - **Hierarquia de modelos:** Criação de androides por fábrica estática (`Androide.criar`), atividades padronizadas na classe base (métodos `final`) com efeitos específicos de cada modelo, sem permitir androide genérico (classe base abstrata).
+  - **Passagem do tempo:** Cada atividade ou habilidade executada com sucesso consome 1 unidade de tempo; a cada 5 unidades fecha-se um turno e todos os androides da frota sofrem desgaste automaticamente. Ações recusadas não consomem tempo.
+  - **Coordenação da oficina:** `Oficina` como ponto central que delega as atividades aos androides e integra frota, almoxarifado e passagem do tempo.
+  - **Compatibilidade de insumos:** Cada insumo conhece os modelos compatíveis, e a lubrificação só baixa o estoque quando realmente acontece.
+  - **Remoção de androides:** Remoção de um androide da frota com retorno indicando se a operação ocorreu.
+  - **Competição uma vez por nível:** Controle dos níveis já disputados, impedindo que o androide dispute a competição do mesmo nível mais de uma vez.
+  - **Validação dos dados do androide:** Nome não vazio, idade não negativa e atributos dentro da faixa 0–99 na criação, tanto pelo cadastro quanto pela importação.
+  - **Limite no nível máximo:** Ao atingir o nível 99, a experiência fica limitada a 99.
