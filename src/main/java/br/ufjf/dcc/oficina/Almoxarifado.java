@@ -1,5 +1,6 @@
-package br.ufjf.dcc.almoxarifado;
+package br.ufjf.dcc.oficina;
 
+import br.ufjf.dcc.arquivo.EstoqueCsv;
 import br.ufjf.dcc.exceptions.NaoPodeSerLubrificadoException;
 
 import java.util.EnumMap;
@@ -11,24 +12,22 @@ public class Almoxarifado {
     private final EnumMap<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
 
     public Almoxarifado() {
-        for (Insumo i : Insumo.values()) estoque.put(i, 0);
+        for (Insumo insumo : Insumo.values()) {
+            estoque.put(insumo, 0);
+        }
+    }
+
+    public void carregarEstoque() {
+        estoque.putAll(EstoqueCsv.importar());
     }
 
     public int getQuantidade(Insumo insumo) {
         return estoque.get(insumo);
     }
 
-    public void definirQuantidade(Insumo insumo, int quantidade) {
-        if (quantidade < 0) {
-            throw new IllegalArgumentException("Quantidade negativa: " + quantidade);
-        }
-        estoque.put(insumo, quantidade);
-    }
-
     public boolean temEstoque(Insumo insumo) {
         return getQuantidade(insumo) > 0;
     }
-
 
     public void retirar(Insumo insumo) {
         if (!temEstoque(insumo)) {

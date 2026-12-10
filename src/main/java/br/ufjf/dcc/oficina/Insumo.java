@@ -1,4 +1,4 @@
-package br.ufjf.dcc.almoxarifado;
+package br.ufjf.dcc.oficina;
 
 import br.ufjf.dcc.androide.Modelo;
 

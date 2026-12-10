@@ -9,8 +9,6 @@ public class EstatisticasCsv {
 
     private static final String[] CABECALHO = {"indicador", "valor"};
 
-    private EstatisticasCsv() {}
-
     public static Path exportar(Map<String, String> indicadores) {
         List<String[]> linhas = new ArrayList<>();
         for (Map.Entry<String, String> indicador : indicadores.entrySet()) {

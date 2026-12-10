@@ -14,32 +14,26 @@ public class AndroideCsv {
     public static final String[] CABECALHO = {
             "modelo", "nome", "idade", "nivel", "experiencia", "bateria", "lubrificacao", "estabilidade"
     };
+    public static final String PREFIXO_EXPORTAR = "androides";
     private static final int QUANTIDADE_COLUNAS = 8;
 
-    private AndroideCsv() {}
-
-    public static void carregarIniciais(Frota frota) {
-        importar(ARQUIVO_INICIAL, frota);
+    public static ArrayList<Androide> importar() {
+        return importar(ARQUIVO_INICIAL);
     }
 
-    public static void importar(Path caminho, Frota frota) {
+    public static ArrayList<Androide> importar(Path caminho) {
         List<String[]> linhas = LeitorCsv.ler(caminho, QUANTIDADE_COLUNAS);
-        int importados = 0;
+        ArrayList<Androide> androides = new ArrayList<>();
 
         for (String[] colunas : linhas) {
             try {
-                Androide androide = converter(colunas);
-                if (frota.adicionar(androide)) {
-                    importados++;
-                } else {
-                    System.out.println("Androide repetido, ignorado: " + colunas[1]);
-                }
+                androides.add(converter(colunas));
             } catch (IllegalArgumentException e) {
                 System.out.println("Linha ignorada (" + String.join(";", colunas) + "): " + e.getMessage());
             }
         }
 
-        System.out.println(importados + " androide(s) importado(s).");
+        return androides;
     }
 
     public static Path exportar(Frota frota) {
@@ -47,7 +41,7 @@ public class AndroideCsv {
         for (Androide androide : frota.listar()) {
             linhas.add(paraColunas(androide));
         }
-        return EscritorCsv.escrever("androides", CABECALHO, linhas);
+        return EscritorCsv.escrever(PREFIXO_EXPORTAR, CABECALHO, linhas);
     }
 
     private static Androide converter(String[] colunas) {

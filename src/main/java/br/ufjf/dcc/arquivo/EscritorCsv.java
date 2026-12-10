@@ -14,10 +14,7 @@ public class EscritorCsv {
 
     public static final String SEPARADOR = ";";
     public static final Path PASTA_SAIDA = Path.of("saida");
-
     private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
-
-    private EscritorCsv() {}
 
     public static Path escrever(String prefixo, String[] cabecalho, List<String[]> linhas) {
         try {

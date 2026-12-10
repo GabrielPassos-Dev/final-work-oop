@@ -9,7 +9,7 @@ Trabalho final da disciplina de **Orientação a Objetos** da **Universidade Fed
 
 ## 📋 Sobre o Projeto
 
-> *[description project]*
+Sistema de console em Java (somente JDK, sem bibliotecas externas) para gestão da frota da **Oficina de Androides** (DCC025 – Orientação a Objetos): cadastro, consulta, atividades com modificador por nível, atualização automática de firmware, habilidades especiais, passagem do tempo por turnos com desgaste natural, controle de almoxarifado, estatísticas e importação/exportação em CSV.
 
 ### Conceitos Aplicados
 * Encapsulamento, Herança e Polimorfismo
@@ -69,12 +69,12 @@ Todas as mensagens de commit devem estar em **inglês** e seguir o padrão [Conv
    ```bash
    cd final-work-oop
    ```
-3. Compile e execute via Maven:
+3. Compile e execute diretamente com o JDK:
    ```bash
-   ./mvnw clean install
-   ./mvnw exec:java -Dexec.mainClass="com.seu.pacote.Main"
+   javac -d out -encoding UTF-8 $(find src/main/java -name "*.java")
+   java -cp out br.ufjf.dcc.Main
    ```
-   *(Ou abra o projeto diretamente no **IntelliJ IDEA**, **Eclipse** ou **VS Code** e execute a classe principal `Main`).*
+   *(Ou execute a classe `br.ufjf.dcc.Main` diretamente no **IntelliJ IDEA**).*
 
 ---
 
