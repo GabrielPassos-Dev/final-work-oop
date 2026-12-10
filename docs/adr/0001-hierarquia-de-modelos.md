@@ -13,7 +13,7 @@ A classe `Androide` (pacote `br.ufjf.dcc.androide`) foi definida como `abstract`
 
 Para os valores específicos de cada modelo, `Androide` define métodos `abstract protected` que retornam o `record` protegido `Efeito` (`efeitoTreino`, `efeitoMapeamento`, `efeitoDiagnostico`, `efeitoCompeticao`, `desgastePorTurno`, `beneficioFirmware`) e `valorRecarga`. A criação de instâncias ocorre via fábrica estática `Androide.criar(...)` a partir do enum `Modelo`.
 
-As classes concretas `Falcao`, `Holo`, `Sentinela`, `Nautilus` e `Tita` estendem `Androide` com construtores `package-private` (para forçar criação via fábrica) e `protected` (para permitir extensão). `FalcaoOrbital` estende `Falcao`, passando `Modelo.FALCAO_ORBITAL` no `super(...)`, herdando todos os métodos de tabela sem reescrevê-los. A compatibilidade de insumos fica fora da hierarquia de herança, associada diretamente ao enum `Modelo` dentro de `almoxarifado.Insumo`.
+As classes concretas `Falcao`, `Holo`, `Sentinela`, `Nautilus` e `Tita` estendem `Androide` com construtores `package-private` (para forçar criação via fábrica) e `protected` (para permitir extensão). `FalcaoOrbital` estende `Falcao`, passando `Modelo.FALCAO_ORBITAL` no `super(...)`, herdando todos os métodos de tabela sem reescrevê-los. A compatibilidade de insumos fica fora da hierarquia de herança, associada diretamente ao enum `Modelo` dentro de `br.ufjf.dcc.oficina.Insumo`.
 
 ## Alternativas consideradas
 - **Classe concreta única `Androide` com tabelas em `Map` ou `switch`**: descartada por reduzir o uso de herança e polimorfismo exigidos e concentrar dados de todos os modelos em um único arquivo.

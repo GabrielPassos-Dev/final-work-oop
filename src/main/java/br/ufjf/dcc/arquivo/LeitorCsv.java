@@ -10,6 +10,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Leitor e validador genérico de arquivos CSV em UTF-8 separados por ponto e vírgula.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class LeitorCsv {
 
     public static final String SEPARADOR = ";";

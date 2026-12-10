@@ -10,6 +10,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Utilitário genérico de escrita de arquivos CSV sem sobrescrita na pasta de saída.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class EscritorCsv {
 
     public static final String SEPARADOR = ";";

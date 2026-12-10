@@ -8,6 +8,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Conversor responsável pela importação e exportação de androides em CSV.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class AndroideCsv {
 
     public static final Path ARQUIVO_INICIAL = Path.of("dados", "androides.csv");

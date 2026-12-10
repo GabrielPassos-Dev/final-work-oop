@@ -1,6 +1,6 @@
 # ADR 0007 - Almoxarifado como instância e compatibilidade de insumos no enum
 
-Status: Proposta
+Status: Aceita
 Data: 2026-12-10
 Autor principal: Gabriel Passos (202535024)
 Revisor: Lucas Nascimento (202535012)

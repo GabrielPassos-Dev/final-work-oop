@@ -1,5 +1,10 @@
 package br.ufjf.dcc.androide;
 
+/**
+ * Enumerador dos modelos de androides suportados pela oficina.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public enum Modelo {
     FALCAO("Falcão"),
     FALCAO_ORBITAL("Falcão Orbital"),

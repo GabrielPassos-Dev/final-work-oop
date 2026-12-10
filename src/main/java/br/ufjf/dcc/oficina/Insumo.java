@@ -4,6 +4,12 @@ import br.ufjf.dcc.androide.Modelo;
 
 import java.util.Set;
 
+/**
+ * Enumerador dos insumos de lubrificação, seus ganhos e modelos compatíveis.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Gabriel Passos (202535024)
+ */
 public enum Insumo {
     OLEO_SINTETICO(20, Modelo.FALCAO, Modelo.SENTINELA),
     OLEO_AVIACAO(35, Modelo.FALCAO, Modelo.FALCAO_ORBITAL),

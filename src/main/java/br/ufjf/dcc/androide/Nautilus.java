@@ -2,6 +2,12 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.habilidade.Submersivel;
 
+/**
+ * Modelo Nautilus: androide de pesquisa submarina com habilidade de submersão.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Nautilus extends Androide implements Submersivel {
 
     Nautilus(String nome, int idade, int nivel, int experiencia,

@@ -6,6 +6,11 @@ import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.List;
 
+/**
+ * Carrega as quantidades iniciais do almoxarifado a partir de arquivo CSV.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class EstoqueCsv {
 
     public static final Path ARQUIVO_INICIAL = Path.of("dados", "estoque.csv");

@@ -1,5 +1,10 @@
 package br.ufjf.dcc.androide;
 
+/**
+ * Modelo Sentinela: androide de vigilância noturna de baixo consumo.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class Sentinela extends Androide {
 
     Sentinela(String nome, int idade, int nivel, int experiencia,

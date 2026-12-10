@@ -1,5 +1,10 @@
 package br.ufjf.dcc.estado;
 
+/**
+ * Enumerador dos estados operacionais dos atributos dos androides.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public enum Estado {
     OPERACIONAL("Operacional"),
     ATENCAO("Atenção"),

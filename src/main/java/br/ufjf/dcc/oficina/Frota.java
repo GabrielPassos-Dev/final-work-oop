@@ -9,6 +9,12 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Armazena e contabiliza a frota de androides da oficina sem permitir duplicatas.
+ *
+ * @author Gabriel Passos (202535024)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Frota {
     private static int totalCriados = 0;
     private final List<Androide> androides = new ArrayList<>();

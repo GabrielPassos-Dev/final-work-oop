@@ -11,6 +11,12 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Fachada central da oficina responsável por coordenar frota, almoxarifado,
+ * atividades, passagem do tempo e geração de estatísticas.
+ *
+ * @author Gabriel Passos (202535024)
+ */
 public class Oficina {
     public static final int UNIDADES_POR_TURNO = 5;
 

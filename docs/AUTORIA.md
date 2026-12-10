@@ -18,7 +18,7 @@
   - Representação das classes do pacote de arquivo: `AndroideCsv`, `EscritorCsv`, `EstatisticasCsv`, `EstoqueCsv`, `LeitorCsv`.
   - Representação de `Main`, `InterfaceOficina` e `LeitorTerminal`.
 
-- **ADRs:** autor dos ADRs `0004` e `0005`; revisor do ADR `0001`.
+- **ADRs:** autor dos ADRs `0004` e `0005`; revisor dos ADRs `0001` e `0007`.
 
 - **Funcionalidades:**
   - **Interface de console e usabilidade:** Menu completo das 18 ações, seleção por índice, leitura tolerante a falhas de entrada e feedback de evolução/turnos/erros.
@@ -31,11 +31,11 @@
 ## Daniel Behrensdorf (202535003)
 
 - **Classes e pacotes:**
-  - `habilidade.AutoReparavel`, `habilidade.Autodidata`, `habilidade.Holografico`, `habilidade.Submersivel` e `habilidade.Voador`: Criação das interfaces de habilidades especiais dos androides e implementação de todas as habilidades especiais nos modelos concretos.
+  - `habilidade.AutoReparavel`, `habilidade.Autodidata`, `habilidade.Holografico`, `habilidade.Submersivel` e `habilidade.Voador`: Criação das interfaces de habilidades especiais dos androides e implementação de todas as habilidades especiais nos modelos concretos (`Falcao`, `FalcaoOrbital`, `Holo`, `Nautilus` e `Tita`).
   - `oficina.Frota`: Criação dos métodos de estatísticas da frota, todos os definidos após o método `listar` (`estaVazia`, `getTamanho`, `contarPorModelo`, `contarAtivos`, `contarDesativados`, `getTotalCriados`, `maiorNivel` e `menorNivel`).
   - `oficina.Frota` (importação): Implementação da importação de androides (`List`) para a frota (`adicionarTodos`).
   - `oficina.Almoxarifado` (importação): Implementação da importação do estoque para o almoxarifado utilizando `EnumMap`.
-  - `arquivo.LeitorCsv`: Adição de `ValidarArquivo` após revisão dos arquivos.
+  - `arquivo.LeitorCsv`: Adição de `validarArquivo` após revisão dos arquivos.
 
 - **Diagrama UML:**
   - Representação das classes `Androide` e do record `Efeito`.

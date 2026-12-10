@@ -2,6 +2,12 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.habilidade.AutoReparavel;
 
+/**
+ * Modelo Titã: androide industrial de carga pesada com capacidade de auto-reparo.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Tita extends Androide implements AutoReparavel {
 
     Tita(String nome, int idade, int nivel, int experiencia,

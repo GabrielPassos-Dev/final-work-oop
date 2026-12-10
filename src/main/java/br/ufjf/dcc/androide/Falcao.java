@@ -2,6 +2,12 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.habilidade.Voador;
 
+/**
+ * Modelo Falcão: androide de resgate equipado com propulsores de voo.
+ *
+ * @author Gabriel Passos (202535024)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Falcao extends Androide implements Voador {
 
     Falcao(String nome, int idade, int nivel, int experiencia,

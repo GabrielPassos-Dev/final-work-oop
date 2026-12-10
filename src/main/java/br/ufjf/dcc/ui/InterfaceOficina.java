@@ -17,6 +17,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
+/**
+ * Interface de console com o menu interativo das 18 ações do sistema.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class InterfaceOficina {
     private final Oficina oficina;
     private final LeitorTerminal leitor = new LeitorTerminal();

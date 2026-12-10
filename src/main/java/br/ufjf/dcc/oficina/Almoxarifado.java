@@ -5,6 +5,13 @@ import br.ufjf.dcc.exceptions.NaoPodeSerLubrificadoException;
 
 import java.util.EnumMap;
 
+/**
+ * Gerencia o estoque de insumos de lubrificação da oficina.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ * @author Gabriel Passos (202535024)
+ */
 public class Almoxarifado {
     public static final int LIMITE_REPOSICAO = 3;
     public static final int QUANTIDADE_REPOSICAO = 5;

@@ -2,6 +2,12 @@ package br.ufjf.dcc.androide;
 
 import br.ufjf.dcc.habilidade.Holografico;
 
+/**
+ * Modelo Holo: androide de recepção equipado com projetor holográfico.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Daniel Behrensdorf (202535003)
+ */
 public class Holo extends Androide implements Holografico {
 
     Holo(String nome, int idade, int nivel, int experiencia,

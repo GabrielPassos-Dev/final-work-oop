@@ -8,6 +8,12 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Classe abstrata base para todos os modelos de androide da oficina.
+ *
+ * @author Lucas Nascimento (202535012)
+ * @author Gabriel Passos (202535024)
+ */
 public abstract class Androide {
     public static final int VALOR_MAXIMO = 99;
     public static final int VALOR_INICIAL = 80;

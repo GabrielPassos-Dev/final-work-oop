@@ -3,6 +3,11 @@ package br.ufjf.dcc.ui;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
+/**
+ * Utilitário de leitura segura de entradas de texto e inteiros no terminal.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class LeitorTerminal {
     private final Scanner scanner = new Scanner(System.in);
 

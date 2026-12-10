@@ -5,6 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Exporta os indicadores estatísticos da oficina para arquivo CSV.
+ *
+ * @author Lucas Nascimento (202535012)
+ */
 public class EstatisticasCsv {
 
     private static final String[] CABECALHO = {"indicador", "valor"};
