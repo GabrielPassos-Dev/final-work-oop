@@ -212,7 +212,6 @@ public abstract class Androide {
         }
     }
 
-    /** Executado automaticamente apenas ao subir de nível; inacessível externamente. */
     private void atualizarFirmware() {
         if (isAtivo()) {
             aplicarSemModificador(beneficioFirmware());
