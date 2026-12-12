@@ -20,9 +20,7 @@ public class LeitorCsv {
 
     public static final String SEPARADOR = ";";
 
-    /**
-     * Converte o texto digitado em Path e valida se aponta para um arquivo legível.
-     */
+    // Converte o texto digitado em Path e valida se aponta para um arquivo legível.
     public static Path validarArquivo(String texto) {
         String limpo = texto.strip();
         boolean entreAspas = limpo.length() >= 2
